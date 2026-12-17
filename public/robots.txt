@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohamadabuzaid.github.io/engineering_portfolio/sitemap.xml

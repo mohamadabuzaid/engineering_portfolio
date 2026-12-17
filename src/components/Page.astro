@@ -17,6 +17,25 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
   { code: "tr", label: "TR", href: url("tr/") },
   { code: "ar", label: "AR", href: url("ar/") },
 ];
+
+const abs = (href: string) => new URL(href, Astro.site).href;
+const pageUrl = abs(langLinks.find((l) => l.code === lang)!.href);
+const ogLocale = { en: "en_US", fr: "fr_FR", tr: "tr_TR", ar: "ar_AR" }[lang];
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Mohamed Abuzaid",
+  alternateName: "محمد أبوزيد",
+  url: abs(url("")),
+  image: abs(url("images/mohamed.jpeg")),
+  jobTitle: "Electrical and Electronics Engineering Student",
+  description: t.meta.description,
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Selçuk University", sameAs: "https://www.selcuk.edu.tr" },
+  address: { "@type": "PostalAddress", addressLocality: "Konya", addressCountry: "TR" },
+  knowsLanguage: ["ar", "tr", "en"],
+  knowsAbout: ["Control systems", "PID control", "PLC programming", "Solar PV design", "Python", "MATLAB", "Next.js", "Express.js"],
+  sameAs: [LINKS.linkedin, LINKS.github],
+};
 ---
 
 <!doctype html>
@@ -28,7 +47,18 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
     <meta name="description" content={t.meta.description} />
     <meta property="og:title" content={t.meta.title} />
     <meta property="og:description" content={t.meta.description} />
-    <meta property="og:image" content={url("images/mohamed.jpeg")} />
+    <meta name="author" content="Mohamed Abuzaid" />
+    <link rel="canonical" href={pageUrl} />
+    {langLinks.map((l) => <link rel="alternate" hreflang={l.code} href={abs(l.href)} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(url(""))} />
+    <link rel="sitemap" href={url("sitemap.xml")} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:site_name" content="Mohamed Abuzaid" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:image" content={abs(url("images/mohamed.jpeg"))} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
