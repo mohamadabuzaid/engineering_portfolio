@@ -1,0 +1,298 @@
+---
+import "../styles/site.css";
+import { content, LINKS, SOLAR_MONTHLY, type Lang } from "../content";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const url = (path: string) => `${base}/${path}`;
+
+const langLinks: { code: Lang; label: string; href: string }[] = [
+  { code: "en", label: "EN", href: url("") },
+  { code: "tr", label: "TR", href: url("tr/") },
+  { code: "ar", label: "AR", href: url("ar/") },
+];
+---
+
+<!doctype html>
+<html lang={t.htmlLang} dir={t.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:image" content={url("images/mohamed.jpeg")} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href={langLinks.find((l) => l.code === lang)!.href}>Mohamed Abuzaid</a>
+        <nav class="nav" aria-label="Sections">
+          <a href="#projects">{t.nav.projects}</a>
+          <a href="#experience">{t.nav.experience}</a>
+          <a href="#about">{t.nav.about}</a>
+          <a href="#contact">{t.nav.contact}</a>
+        </nav>
+        <div class="langs" aria-label="Language">
+          {
+            langLinks.map((l) => (
+              <a href={l.href} aria-current={l.code === lang ? "true" : undefined} hreflang={l.code}>
+                {l.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap hero">
+        <div class="hero-text">
+          <h1>{lang === "ar" ? "محمد أبوزيد" : "Mohamed Abuzaid"}</h1>
+          <p class="role">{t.hero.role}</p>
+          <p class="intro">{t.hero.intro}</p>
+          <div class="actions">
+            <a class="btn primary" href={`mailto:${LINKS.email}`}>{t.hero.email}</a>
+            <a class="btn" href="#projects">{t.nav.projects}</a>
+            <a class="icon-link" href={LINKS.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            </a>
+            <a class="icon-link" href={LINKS.github} target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 4.92 18.3 4.92c.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>
+            </a>
+          </div>
+          <p class="location">{t.hero.location}</p>
+        </div>
+        <img
+          class="portrait"
+          src={url("images/mohamed.jpeg")}
+          alt={lang === "ar" ? "صورة محمد أبوزيد" : "Portrait of Mohamed Abuzaid"}
+          width="955"
+          height="778"
+        />
+      </section>
+
+      <section id="projects" class="wrap section">
+        <h2 class="section-title">{t.sections.projects}</h2>
+
+        <article class="project">
+          <p class="eyebrow">{t.btms.label}</p>
+          <h3>{t.btms.title}</h3>
+          <div class="project-body">
+            <div class="prose">
+              {t.btms.summary.map((p) => <p>{p}</p>)}
+            </div>
+            <div class="results">
+              <p class="results-title">{t.btms.resultsTitle}</p>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>{t.btms.table.head.map((h) => <th>{h}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {
+                      t.btms.table.rows.map((row, i) => (
+                        <tr class={i === t.btms.table.rows.length - 1 ? "best" : undefined}>
+                          {row.map((cell) => (
+                            <td>{cell}</td>
+                          ))}
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </div>
+              <p class="note">{t.btms.resultsNote}</p>
+            </div>
+          </div>
+
+          <ul class="points">
+            {t.btms.points.map((p) => <li>{p}</li>)}
+          </ul>
+
+          <div class="figures">
+            {
+              t.btms.figures.map((f) => (
+                <figure>
+                  <a href={url(f.src)} target="_blank" rel="noopener" title={t.btms.openFull}>
+                    <img src={url(f.src)} alt={f.caption} loading="lazy" />
+                  </a>
+                  <figcaption>{f.caption}</figcaption>
+                </figure>
+              ))
+            }
+          </div>
+          <p class="tags">Python · NumPy · Matplotlib · Tkinter · MATLAB</p>
+        </article>
+
+        <article class="project">
+          <p class="eyebrow">{t.solar.label}</p>
+          <h3>{t.solar.title}</h3>
+          <div class="prose">
+            <p>{t.solar.summary}</p>
+          </div>
+          <dl class="stats">
+            {
+              t.solar.stats.map((st) => (
+                <div>
+                  <dt>{st.label}</dt>
+                  <dd>{st.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <div class="project-body">
+            <ul class="points">
+              {t.solar.points.map((p) => <li>{p}</li>)}
+            </ul>
+            <div class="results">
+              <p class="results-title">{t.solar.monthlyTitle}</p>
+              <div class="bars" role="img" aria-label={t.solar.monthlyTitle}>
+                {
+                  SOLAR_MONTHLY.map((v, i) => (
+                    <div class="bar" title={`${t.solar.months[i]}: ${v} MWh`}>
+                      <span class="bar-value">{Math.round(v)}</span>
+                      <span class="bar-fill" style={`height:${(v / 190) * 100}%`} />
+                      <span class="bar-label">{t.solar.months[i]}</span>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="figures four">
+            {
+              t.solar.figures.map((f) => (
+                <figure>
+                  <a href={url(f.src)} target="_blank" rel="noopener" title={t.btms.openFull}>
+                    <img src={url(f.src)} alt={f.caption} loading="lazy" />
+                  </a>
+                  <figcaption>{f.caption}</figcaption>
+                </figure>
+              ))
+            }
+          </div>
+          <p class="tags">
+            PV*SOL premium · AutoCAD · <a href={url("files/solar-plant-drawings.pdf")} target="_blank" rel="noopener">{t.solar.download}</a>
+          </p>
+        </article>
+
+        <article class="project">
+          <p class="eyebrow">{t.appointment.label}</p>
+          <h3>{t.appointment.title}</h3>
+          <div class="prose">
+            <p>{t.appointment.summary}</p>
+          </div>
+          <ul class="points">
+            {t.appointment.points.map((p) => <li>{p}</li>)}
+          </ul>
+          <p class="tags">TypeScript · Next.js · Express.js · PostgreSQL · Stripe · JWT</p>
+        </article>
+      </section>
+
+      <section id="experience" class="wrap section">
+        <h2 class="section-title">{t.sections.experience}</h2>
+        <ol class="timeline">
+          {
+            t.experience.map((e) => (
+              <li>
+                <div class="when">{e.period}</div>
+                <div>
+                  <p class="what">
+                    <strong>{e.role}</strong>
+                    <span class="org">{e.org}</span>
+                  </p>
+                  <p class="desc">{e.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section id="about" class="wrap section">
+        <div class="grid">
+          <div>
+            <h2 class="section-title">{t.sections.education}</h2>
+            <p class="item-title">{t.education.school}</p>
+            <p class="muted">{t.education.degree}</p>
+            <p class="muted mono">{t.education.period}</p>
+
+            <h2 class="section-title spaced">{t.sections.languages}</h2>
+            <dl class="pairs">
+              {
+                t.languages.map((l) => (
+                  <>
+                    <dt>{l.name}</dt>
+                    <dd>{l.level}</dd>
+                  </>
+                ))
+              }
+            </dl>
+          </div>
+          <div>
+            <h2 class="section-title">{t.sections.skills}</h2>
+            <dl class="pairs wide">
+              {
+                t.skills.map((s) => (
+                  <>
+                    <dt>{s.group}</dt>
+                    <dd>{s.items}</dd>
+                  </>
+                ))
+              }
+            </dl>
+
+            <h2 class="section-title spaced">{t.sections.certificates}</h2>
+            <ul class="certs">
+              {
+                t.certificates.map((c) => (
+                  <li>
+                    <span class="item-title">{c.name}</span>
+                    <span class="muted">
+                      {c.issuer} · {c.date}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="wrap section contact">
+        <h2 class="section-title">{t.sections.contact}</h2>
+        <p class="contact-text">{t.contact.text}</p>
+        <ul class="contact-list">
+          <li>
+            <span class="muted">{t.contact.email}</span>
+            <a href={`mailto:${LINKS.email}`} dir="ltr">{LINKS.email}</a>
+          </li>
+          <li>
+            <span class="muted">{t.contact.linkedin}</span>
+            <a href={LINKS.linkedin} target="_blank" rel="noopener" dir="ltr">linkedin.com/in/mohamed-abuzaid-860a41339</a>
+          </li>
+          <li>
+            <span class="muted">{t.contact.github}</span>
+            <a href={LINKS.github} target="_blank" rel="noopener" dir="ltr">github.com/mohamadabuzaid</a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="wrap footer">{t.footer}</footer>
+  </body>
+</html>
