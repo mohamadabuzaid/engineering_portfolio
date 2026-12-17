@@ -1,10 +1,14 @@
 ---
+interface Props {
+  colors?: string[];
+}
+const { colors = ["#d4c7ff", "#b8a4ff", "#ffffff", "#ff9ecf", "#8fb7ff", "#7fe0d0"] } = Astro.props;
 // Animated particle field: small outlined triangles flowing along the
 // field lines of a magnetic dipole, with a light scatter around them.
 ---
 
 <div class="field-wrap" aria-hidden="true">
-  <canvas class="particles"></canvas>
+  <canvas class="particles" data-colors={colors.join(",")}></canvas>
 </div>
 
 <script is:inline>
@@ -12,14 +16,14 @@
     const cv = document.querySelector(".particles");
     if (!cv) return;
     const ctx = cv.getContext("2d");
-    const COLORS = ["#8052ff", "#a58bff", "#ffb829", "#1fb594", "#ff5fd2", "#4f8bff", "#ff8a4c"];
+    const COLORS = cv.dataset.colors.split(",");
     let W = 0, H = 0, dpr = 1, parts = [], running = true;
     const mouse = { x: -9999, y: -9999, px: 0, py: 0, tx: 0, ty: 0 };
     const rnd = (a, b) => a + Math.random() * (b - a);
 
     const build = () => {
       parts = [];
-      const n = W < 520 ? 650 : 1300;
+      const n = W < 520 ? 550 : 1100;
       for (let i = 0; i < n; i++) {
         const ambient = Math.random() < 0.18;
         parts.push({

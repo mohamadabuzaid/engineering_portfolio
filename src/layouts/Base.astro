@@ -2,7 +2,7 @@
 import "../styles/site.css";
 import "../styles/plc.css";
 import { content, LINKS, type Lang } from "../content";
-import { LANGS, PAGE_PATHS, asset, href, type PageKey } from "../site";
+import { LANGS, PAGE_PATHS, PROJECTS, asset, href, type PageKey } from "../site";
 
 interface Props {
   lang: Lang;
@@ -55,7 +55,7 @@ const person = {
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
     <meta name="author" content="Mohamed Abuzaid" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#f2f0eb" />
     <link rel="canonical" href={pageUrl} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l.code} href={abs(href(l.code, path))} />)}
     <link rel="alternate" hreflang="x-default" href={abs(href("en", path))} />
@@ -73,7 +73,7 @@ const person = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;600&family=Inter:wght@200;300;400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@300..700&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -83,14 +83,8 @@ const person = {
       <div class="wrap topbar-inner">
         <a class="logo" href={href(lang)} aria-label={t.ui.home}>
           <svg viewBox="0 0 32 32" aria-hidden="true">
-            <defs>
-              <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#8052ff" />
-                <stop offset="1" stop-color="#15846e" />
-              </linearGradient>
-            </defs>
-            <path d="M16 3 29 27H3z" fill="none" stroke="url(#logo-g)" stroke-width="2.4" stroke-linejoin="round" />
-            <path d="M16 13 22 24H10z" fill="#8052ff" />
+            <rect width="32" height="32" rx="9" fill="#421d24" />
+            <path d="M9 22V10l7 8 7-8v12" fill="none" stroke="#d4c7ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <span>{name}</span>
         </a>
@@ -115,7 +109,7 @@ const person = {
               ))
             }
           </div>
-          <a class="pill" href={asset("cv/Mohamed_Abuzaid_CV.pdf")} download>{t.hero.cv}</a>
+          <a class="btn-soft" href={asset("cv/Mohamed_Abuzaid_CV.pdf")} download>{t.hero.cv}</a>
           <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label={t.ui.menu}>
             <span></span><span></span>
           </button>
@@ -142,7 +136,7 @@ const person = {
             ))
           }
         </div>
-        <a class="pill menu-cv" href={asset("cv/Mohamed_Abuzaid_CV.pdf")} download>{t.hero.cv}</a>
+        <a class="btn-soft menu-cv" href={asset("cv/Mohamed_Abuzaid_CV.pdf")} download>{t.hero.cv}</a>
       </nav>
     </div>
 
@@ -151,13 +145,34 @@ const person = {
     </main>
 
     <footer class="footer">
-      <div class="wrap footer-inner">
-        <p class="footer-name">{t.footer}</p>
-        <nav class="footer-links" aria-label="Links">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <p class="footer-name">{name}</p>
+          <p class="footer-sub">{t.hero.role}</p>
+          <p class="footer-sub">{t.contact.status}</p>
+        </div>
+        <nav aria-label={t.ui.menu}>
+          <p class="footer-head">{t.ui.menu}</p>
+          <a href={href(lang)}>{t.ui.home}</a>
+          {menu.map((m) => <a href={href(lang, PAGE_PATHS[m.key])}>{m.label}</a>)}
+        </nav>
+        <nav aria-label={t.nav.projects}>
+          <p class="footer-head">{t.nav.projects}</p>
+          {PROJECTS.map((p) => <a href={href(lang, `projects/${p.slug}/`)}>{t[p.key].title}</a>)}
+        </nav>
+        <nav aria-label={t.nav.contact}>
+          <p class="footer-head">{t.nav.contact}</p>
           <a href={`mailto:${LINKS.email}`} dir="ltr">{LINKS.email}</a>
           <a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>
           <a href={LINKS.github} target="_blank" rel="noopener">GitHub</a>
+          <a href={asset("cv/Mohamed_Abuzaid_CV.pdf")} download>{t.hero.cv}</a>
         </nav>
+      </div>
+      <div class="wrap footer-bottom">
+        <p>{t.footer}</p>
+        <div class="footer-langs">
+          {LANGS.map((l) => <a href={href(l.code, path)} hreflang={l.code} aria-current={l.code === lang ? "true" : undefined}>{l.label}</a>)}
+        </div>
       </div>
     </footer>
 
