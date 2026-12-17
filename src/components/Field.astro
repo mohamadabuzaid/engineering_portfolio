@@ -1,0 +1,132 @@
+---
+// Animated particle field: small outlined triangles flowing along the
+// field lines of a magnetic dipole, with a light scatter around them.
+---
+
+<div class="field-wrap" aria-hidden="true">
+  <canvas class="particles"></canvas>
+</div>
+
+<script is:inline>
+  (() => {
+    const cv = document.querySelector(".particles");
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    const COLORS = ["#8052ff", "#a58bff", "#ffb829", "#1fb594", "#ff5fd2", "#4f8bff", "#ff8a4c"];
+    let W = 0, H = 0, dpr = 1, parts = [], running = true;
+    const mouse = { x: -9999, y: -9999, px: 0, py: 0, tx: 0, ty: 0 };
+    const rnd = (a, b) => a + Math.random() * (b - a);
+
+    const build = () => {
+      parts = [];
+      const n = W < 520 ? 650 : 1300;
+      for (let i = 0; i < n; i++) {
+        const ambient = Math.random() < 0.18;
+        parts.push({
+          ambient,
+          L: 0.3 + Math.pow(Math.random(), 0.7) * 0.7,
+          side: Math.random() < 0.5 ? -1 : 1,
+          th: rnd(0.32, Math.PI - 0.32),
+          v: rnd(0.0006, 0.0024) * (Math.random() < 0.5 ? 1 : -1),
+          jx: (Math.random() - 0.5) * 0.06,
+          jy: (Math.random() - 0.5) * 0.06,
+          x: rnd(-1.35, 1.35),
+          y: rnd(-1.05, 1.05),
+          vx: rnd(-0.0004, 0.0004),
+          vy: rnd(-0.0004, 0.0004),
+          z: rnd(0.35, 1),
+          s: rnd(1.8, 4.6),
+          rot: rnd(0, Math.PI * 2),
+          vr: rnd(-0.02, 0.02),
+          c: COLORS[(Math.random() * COLORS.length) | 0],
+          a: ambient ? rnd(0.12, 0.35) : rnd(0.5, 1),
+          ox: 0,
+          oy: 0,
+        });
+      }
+    };
+
+    const resize = () => {
+      const r = cv.getBoundingClientRect();
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      build();
+    };
+
+    const tri = (x, y, s, rot) => {
+      ctx.moveTo(x + s * Math.cos(rot), y + s * Math.sin(rot));
+      ctx.lineTo(x + s * Math.cos(rot + 2.094), y + s * Math.sin(rot + 2.094));
+      ctx.lineTo(x + s * Math.cos(rot + 4.189), y + s * Math.sin(rot + 4.189));
+      ctx.closePath();
+    };
+
+    let t = 0;
+    const draw = () => {
+      if (!running) return;
+      t += 1 / 60;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      mouse.px += (mouse.tx - mouse.px) * 0.05;
+      mouse.py += (mouse.ty - mouse.py) * 0.05;
+      const scale = Math.min(W, H * 1.25) * 0.47 * (1 + 0.025 * Math.sin(t * 0.7));
+      const cx = W / 2, cy = H / 2;
+      const tilt = -0.18 + 0.06 * Math.sin(t * 0.25);
+      const ct = Math.cos(tilt), st = Math.sin(tilt);
+      ctx.lineWidth = 1;
+      for (const p of parts) {
+        let x, y;
+        if (p.ambient) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < -1.4) p.x = 1.4; else if (p.x > 1.4) p.x = -1.4;
+          if (p.y < -1.1) p.y = 1.1; else if (p.y > 1.1) p.y = -1.1;
+          x = p.x; y = p.y;
+        } else {
+          p.th += p.v;
+          if (p.th > Math.PI - 0.32) p.th = 0.32; else if (p.th < 0.32) p.th = Math.PI - 0.32;
+          const s = Math.sin(p.th), c = Math.cos(p.th);
+          const r = p.L * s * s;
+          x = p.side * r * s + p.jx;
+          y = r * c * 1.7 + p.jy;
+        }
+        let sx = cx + (x * ct - y * st) * scale + mouse.px * 26 * p.z;
+        let sy = cy + (x * st + y * ct) * scale + mouse.py * 26 * p.z;
+        // Gentle push away from the pointer
+        const dx = sx - mouse.x, dy = sy - mouse.y, d2 = dx * dx + dy * dy;
+        let tx = 0, ty = 0;
+        if (d2 < 9000) {
+          const d = Math.sqrt(d2) || 1, f = (1 - d / 95) * 22;
+          tx = (dx / d) * f; ty = (dy / d) * f;
+        }
+        p.ox += (tx - p.ox) * 0.12; p.oy += (ty - p.oy) * 0.12;
+        sx += p.ox; sy += p.oy;
+        p.rot += p.vr;
+        ctx.globalAlpha = p.a;
+        ctx.strokeStyle = p.c;
+        ctx.beginPath();
+        tri(sx, sy, p.s * (0.7 + p.z * 0.5), p.rot);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(draw);
+    };
+
+    addEventListener("pointermove", (e) => {
+      const r = cv.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+      mouse.tx = (e.clientX / innerWidth - 0.5) * 2;
+      mouse.ty = (e.clientY / innerHeight - 0.5) * 2;
+    }, { passive: true });
+    addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+    addEventListener("resize", resize);
+
+    const start = () => { if (!running) { running = true; requestAnimationFrame(draw); } };
+    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : (running = false))).observe(cv);
+    document.addEventListener("visibilitychange", () => (document.hidden ? (running = false) : start()));
+
+    resize();
+    requestAnimationFrame(draw);
+  })();
+</script>

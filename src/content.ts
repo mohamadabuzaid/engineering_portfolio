@@ -105,6 +105,19 @@ export interface Content {
     copy: string;
     copied: string;
   };
+  ui: {
+    viewProject: string;
+    allProjects: string;
+    backToProjects: string;
+    nextProject: string;
+    menu: string;
+    close: string;
+    moreAbout: string;
+    workIntro: string;
+    toTop: string;
+    home: string;
+    letsTalk: string;
+  };
   footer: string;
 }
 
@@ -353,6 +366,19 @@ export const content: Record<Lang, Content> = {
       copy: "Copy",
       copied: "Copied",
     },
+    ui: {
+      viewProject: "View project",
+      allProjects: "All projects",
+      backToProjects: "All projects",
+      nextProject: "Next project",
+      menu: "Menu",
+      close: "Close",
+      moreAbout: "More about me",
+      workIntro: "Four projects from my courses and my internship, each with the numbers and drawings behind it.",
+      toTop: "Back to top",
+      home: "Home",
+      letsTalk: "Get in touch",
+    },
     footer: "Mohamed Abuzaid · Konya, 2026",
   },
 
@@ -583,6 +609,19 @@ export const content: Record<Lang, Content> = {
       cvSub: "PDF indir · 1 sayfa",
       copy: "Kopyala",
       copied: "Kopyalandı",
+    },
+    ui: {
+      viewProject: "Projeyi incele",
+      allProjects: "Tüm projeler",
+      backToProjects: "Tüm projeler",
+      nextProject: "Sonraki proje",
+      menu: "Menü",
+      close: "Kapat",
+      moreAbout: "Hakkımda daha fazla",
+      workIntro: "Derslerimden ve stajımdan dört proje; her birinde arkasındaki sayılar ve çizimler var.",
+      toTop: "Başa dön",
+      home: "Ana sayfa",
+      letsTalk: "İletişime geç",
     },
     footer: "Mohamed Abuzaid · Konya, 2026",
   },
@@ -815,6 +854,19 @@ export const content: Record<Lang, Content> = {
       copy: "نسخ",
       copied: "تم النسخ",
     },
+    ui: {
+      viewProject: "عرض المشروع",
+      allProjects: "كل المشاريع",
+      backToProjects: "كل المشاريع",
+      nextProject: "المشروع التالي",
+      menu: "القائمة",
+      close: "إغلاق",
+      moreAbout: "المزيد عني",
+      workIntro: "أربعة مشاريع من موادي الدراسية ومن تدريبي، ومع كل واحد الأرقام والرسومات اللي وراه.",
+      toTop: "العودة للأعلى",
+      home: "الرئيسية",
+      letsTalk: "تواصل معي",
+    },
     footer: "محمد أبوزيد · قونيا، 2026",
   },
 
@@ -1045,6 +1097,19 @@ export const content: Record<Lang, Content> = {
       cvSub: "Télécharger le PDF · 1 page",
       copy: "Copier",
       copied: "Copié",
+    },
+    ui: {
+      viewProject: "Voir le projet",
+      allProjects: "Tous les projets",
+      backToProjects: "Tous les projets",
+      nextProject: "Projet suivant",
+      menu: "Menu",
+      close: "Fermer",
+      moreAbout: "En savoir plus",
+      workIntro: "Quatre projets issus de mes cours et de mon stage, chacun avec les chiffres et les plans qui l'accompagnent.",
+      toTop: "Retour en haut",
+      home: "Accueil",
+      letsTalk: "Me contacter",
     },
     footer: "Mohamed Abuzaid · Konya, 2026",
   },

@@ -1,0 +1,40 @@
+---
+import { content, type Lang } from "../content";
+import { PROJECTS, asset, href } from "../site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+const first = (s: string | string[]) => (Array.isArray(s) ? s[0] : s);
+---
+
+<ol class="rows">
+  {
+    PROJECTS.map((p, i) => {
+      const pr = t[p.key];
+      const link = href(lang, `projects/${p.slug}/`);
+      return (
+        <li class={`row reveal ${i % 2 ? "flip" : ""}`}>
+          <a class="row-media" href={link} tabindex="-1" aria-hidden="true">
+            <img src={asset(p.image)} alt="" loading="lazy" />
+          </a>
+          <div class="row-text">
+            <p class="row-num">{String(i + 1).padStart(2, "0")}</p>
+            <p class="label">{pr.label}</p>
+            <h3 class="row-title">
+              <a href={link}>{pr.title}</a>
+            </h3>
+            <p class="row-sum">{first(pr.summary)}</p>
+            <p class="row-tags">{p.tags}</p>
+            <a class="ghost" href={link}>
+              {t.ui.viewProject} <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </li>
+      );
+    })
+  }
+</ol>

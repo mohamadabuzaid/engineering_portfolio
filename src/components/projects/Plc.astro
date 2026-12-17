@@ -1,0 +1,108 @@
+---
+import { content, SOLAR_MONTHLY, type Lang } from "../../content";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const url = (path: string) => `${base}/${path}`;
+---
+
+<div class="project-detail">
+<div class="prose">
+  {t.plc.summary.map((p) => <p>{p}</p>)}
+</div>
+<dl class="stats reveal">
+  {
+    t.plc.stats.map((st) => (
+      <div>
+        <dt>{st.label}</dt>
+        <dd class="count" data-value={st.value}>{st.value}</dd>
+      </div>
+    ))
+  }
+</dl>
+<div class="project-body">
+  <ul class="points">
+    {t.plc.points.map((p) => <li>{p}</li>)}
+  </ul>
+  <div class="results plc-panel">
+    <p class="results-title">{t.plc.diagramTitle}</p>
+<svg class="plant" viewBox="0 0 360 250" aria-hidden="true">
+  <defs>
+    <clipPath id="tank-clip"><path d="M122 46h116v134a18 18 0 0 1-18 18h-80a18 18 0 0 1-18-18z" /></clipPath>
+    <linearGradient id="liq" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#a58bff" />
+      <stop offset="1" stop-color="#8052ff" />
+    </linearGradient>
+  </defs>
+  <!-- inlet pipes -->
+  <path class="pipe" d="M20 22h70v24" /><path class="pipe" d="M340 22h-70v24" />
+  <path class="flow f-a" d="M20 22h70v24" /><path class="flow f-b" d="M340 22h-70v24" />
+  <g class="valve v1" transform="translate(52 22)"><path d="M-9-7v14l9-7zM9-7v14l-9-7z" /></g>
+  <g class="valve v2" transform="translate(308 22)"><path d="M-9-7v14l9-7zM9-7v14l-9-7z" /></g>
+  <text x="52" y="44" class="lbl">V1</text><text x="308" y="44" class="lbl">V2</text>
+  <text x="20" y="14" class="lbl dim">A</text><text x="340" y="14" class="lbl dim">B</text>
+  <!-- tank -->
+  <g clip-path="url(#tank-clip)">
+    <rect class="liquid" x="122" y="46" width="116" height="152" fill="url(#liq)" />
+    <rect class="liquid-surface" x="122" y="46" width="116" height="152" />
+  </g>
+  <path class="tank" d="M122 46h116v134a18 18 0 0 1-18 18h-80a18 18 0 0 1-18-18z" />
+  <!-- level sensors -->
+  <g class="sensors">
+    <path d="M238 64h12M238 122h12M238 176h12" />
+    <text x="254" y="67">S1</text><text x="254" y="125">S2</text><text x="254" y="179">S3</text>
+  </g>
+  <!-- mixer -->
+  <path class="shaft" d="M180 30v128" />
+  <rect class="motor" x="168" y="18" width="24" height="16" rx="3" />
+  <text x="180" y="12" class="lbl">M1</text>
+  <g class="blades"><rect x="160" y="152" width="40" height="5" rx="2.5" /><rect x="164" y="118" width="32" height="4" rx="2" /></g>
+  <!-- heater -->
+  <path class="heater" d="M136 186l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6" />
+  <text x="112" y="190" class="lbl">G</text>
+  <text x="112" y="108" class="lbl">T</text><circle class="tsens" cx="130" cy="104" r="3.5" />
+  <!-- outlet -->
+  <path class="pipe" d="M180 198v18" /><path class="flow f-c" d="M180 198v18" />
+  <g class="valve v3" transform="translate(180 207) rotate(90)"><path d="M-7-6v12l7-6zM7-6v12l-7-6z" /></g>
+  <text x="196" y="211" class="lbl">V3</text>
+  <!-- conveyor -->
+  <rect class="belt" x="60" y="232" width="240" height="8" rx="4" />
+  <circle class="roller" cx="64" cy="236" r="4" /><circle class="roller" cx="296" cy="236" r="4" />
+  <g class="boxes">
+    <rect x="88" y="216" width="16" height="16" rx="2" /><rect x="128" y="216" width="16" height="16" rx="2" />
+    <rect x="168" y="216" width="16" height="16" rx="2" /><rect x="208" y="216" width="16" height="16" rx="2" />
+  </g>
+  <text x="316" y="240" class="lbl">M2</text>
+</svg>
+    <ol class="plc-steps">
+      {
+        t.plc.steps.map((st, i) => (
+          <li class={`s${i + 1}`}>
+            <span class="step-no">{i + 1}</span>
+            <span>
+              <strong>{st.name}</strong>
+              <small>{st.detail}</small>
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="plc-safety"><span class="lamp" aria-hidden="true"></span>{t.plc.safety}</p>
+  </div>
+</div>
+
+<div class="figures four">
+  {
+    t.plc.figures.map((f) => (
+      <figure class="reveal">
+        <a href={url(f.src)} target="_blank" rel="noopener" title={t.btms.openFull}>
+          <img src={url(f.src)} alt={f.caption} loading="lazy" />
+        </a>
+        <figcaption>{f.caption}</figcaption>
+      </figure>
+    ))
+  }
+</div>
+<p class="tags">Siemens S7-1200 · TIA Portal · Ladder (LAD) · TON / CTU</p>
+</div>

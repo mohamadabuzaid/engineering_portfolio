@@ -1,0 +1,76 @@
+---
+import Base from "../../layouts/Base.astro";
+import { content, LINKS, type Lang } from "../../content";
+import { asset, langPaths } from "../../site";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = content[lang];
+const c = t.contact;
+---
+
+<Base lang={lang} path="contact/" page="contact" title={t.nav.contact} description={c.text}>
+  <section class="wrap page-head">
+    <p class="label reveal"><span class="live" aria-hidden="true"></span>{c.status}</p>
+    <h1 class="h-xl" data-split>{t.ui.letsTalk}</h1>
+    <p class="lead reveal" style="--delay:200ms">{c.text}</p>
+  </section>
+
+  <section class="wrap block tight contact-grid">
+    <form class="form reveal" id="contact-form" data-to={LINKS.email} novalidate>
+      <h2 class="h-sm">{c.formTitle}</h2>
+      <div class="field-row">
+        <label class="field">
+          <span>{c.name}</span>
+          <input name="name" type="text" autocomplete="name" placeholder={c.namePh} required />
+        </label>
+        <label class="field">
+          <span>{c.yourEmail}</span>
+          <input name="email" type="email" autocomplete="email" placeholder={c.emailPh} dir="ltr" required />
+        </label>
+      </div>
+      <label class="field">
+        <span>{c.subject}</span>
+        <input name="subject" type="text" placeholder={c.subjectPh} />
+      </label>
+      <label class="field">
+        <span>{c.message}</span>
+        <textarea name="message" rows="5" placeholder={c.messagePh} required></textarea>
+      </label>
+      <button class="pill" type="submit">{c.send}</button>
+      <p class="form-note caption" data-sent={c.sent} aria-live="polite">{c.sendNote}</p>
+    </form>
+
+    <div class="channels reveal" style="--delay:120ms">
+      <h2 class="h-sm">{c.channelsTitle}</h2>
+      <ul class="chan-list stagger">
+        <li>
+          <span class="label">{c.email}</span>
+          <span class="chan-row">
+            <a class="chan" href={`mailto:${LINKS.email}`} dir="ltr">{LINKS.email}</a>
+            <button class="copy-btn" type="button" data-copy={LINKS.email} title={c.copy} aria-label={c.copy} data-done={c.copied}>
+              <svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></svg>
+              <svg class="i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+            </button>
+          </span>
+        </li>
+        <li>
+          <span class="label">LinkedIn · {c.linkedinSub}</span>
+          <a class="chan" href={LINKS.linkedin} target="_blank" rel="noopener" dir="ltr">mohamed-abuzaid <span class="arr" aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="label">GitHub</span>
+          <a class="chan" href={LINKS.github} target="_blank" rel="noopener" dir="ltr">mohamadabuzaid <span class="arr" aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="label">{c.cv} · {c.cvSub}</span>
+          <a class="chan" href={asset("cv/Mohamed_Abuzaid_CV.pdf")} download>Mohamed_Abuzaid_CV.pdf <span class="arr" aria-hidden="true">↓</span></a>
+        </li>
+        <li>
+          <span class="label">{c.location}</span>
+          <span class="chan static">{c.locationSub}</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,47 @@
+---
+import Base from "../../layouts/Base.astro";
+import { content, type Lang } from "../../content";
+import { href, langPaths } from "../../site";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = content[lang];
+---
+
+<Base lang={lang} path="experience/" page="experience" title={t.nav.experience} description={t.experience.map((e) => `${e.role}, ${e.org}`).join(" · ")}>
+  <section class="wrap page-head">
+    <p class="label reveal">{t.hero.role}</p>
+    <h1 class="h-xl" data-split>{t.sections.experience}</h1>
+  </section>
+
+  <section class="wrap block">
+    <ol class="jobs">
+      {
+        t.experience.map((e, i) => (
+          <li class="job reveal" style={`--delay:${i * 90}ms`}>
+            <div class="job-meta">
+              <p class="label">{e.period}</p>
+              <p class="caption">{e.org}</p>
+            </div>
+            <div>
+              <h2 class="h-sm">{e.role}</h2>
+              <p class="body">{e.text}</p>
+              {i === 0 && (
+                <a class="ghost" href={href(lang, "projects/appointment-system/")}>
+                  {t.ui.viewProject} <span class="arr" aria-hidden="true">→</span>
+                </a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="wrap block next-link">
+    <a class="big-link reveal" href={href(lang, "projects/")}>
+      <span class="label">{t.nav.projects}</span>
+      <span class="h-lg">{t.sections.projects} <span class="arr" aria-hidden="true">→</span></span>
+    </a>
+  </section>
+</Base>

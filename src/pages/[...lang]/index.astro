@@ -1,0 +1,62 @@
+---
+import Base from "../../layouts/Base.astro";
+import Field from "../../components/Field.astro";
+import ProjectRows from "../../components/ProjectRows.astro";
+import { content, LINKS, type Lang } from "../../content";
+import { asset, href, langPaths } from "../../site";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = content[lang];
+const name = lang === "ar" ? "محمد أبوزيد" : "Mohamed Abuzaid";
+---
+
+<Base lang={lang} path="" page="home">
+  <section class="wrap hero">
+    <div class="hero-text">
+      <p class="label reveal">{t.hero.role}</p>
+      <h1 class="display" data-split>{name}</h1>
+      <p class="lead reveal" style="--delay:250ms">{t.hero.intro}</p>
+      <div class="actions reveal" style="--delay:380ms">
+        <a class="pill" href={href(lang, "projects/")}>{t.sections.projects}</a>
+        <a class="ghost" href={href(lang, "contact/")}>{t.ui.letsTalk} <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <p class="caption reveal" style="--delay:480ms">
+        {t.hero.location} · <a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href={LINKS.github} target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </div>
+    <Field />
+  </section>
+
+  <section class="wrap block">
+    <div class="block-head">
+      <h2 class="h-lg" data-split>{t.sections.projects}</h2>
+      <div class="block-side reveal">
+        <p class="label">{String(4).padStart(2, "0")} · {t.ui.allProjects}</p>
+        <p class="body">{t.ui.workIntro}</p>
+      </div>
+    </div>
+    <ProjectRows lang={lang} />
+  </section>
+
+  <section class="wrap block split about-teaser">
+    <img class="portrait reveal" src={asset("images/mohamed.jpeg")} alt="" width="955" height="778" loading="lazy" />
+    <div class="reveal" style="--delay:120ms">
+      <p class="label">{t.nav.about}</p>
+      <h2 class="h-md">{t.education.degree}</h2>
+      <p class="body">{t.education.school} · {t.education.period}</p>
+      <a class="ghost" href={href(lang, "about/")}>{t.ui.moreAbout} <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="wrap block cta">
+    <p class="label reveal"><span class="live" aria-hidden="true"></span>{t.contact.status}</p>
+    <h2 class="h-lg" data-split>{t.ui.letsTalk}</h2>
+    <p class="body reveal">{t.contact.text}</p>
+    <div class="actions reveal">
+      <a class="pill" href={href(lang, "contact/")}>{t.contact.formTitle}</a>
+      <a class="ghost" href={`mailto:${LINKS.email}`} dir="ltr">{LINKS.email}</a>
+    </div>
+  </section>
+</Base>

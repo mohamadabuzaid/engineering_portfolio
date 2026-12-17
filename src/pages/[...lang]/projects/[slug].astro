@@ -1,0 +1,46 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Btms from "../../../components/projects/Btms.astro";
+import Solar from "../../../components/projects/Solar.astro";
+import Plc from "../../../components/projects/Plc.astro";
+import Booking from "../../../components/projects/Booking.astro";
+import { content, type Lang } from "../../../content";
+import { LANGS, PROJECTS, href } from "../../../site";
+
+export const getStaticPaths = () =>
+  LANGS.flatMap(({ code }) =>
+    PROJECTS.map((p, i) => ({
+      params: { lang: code === "en" ? undefined : code, slug: p.slug },
+      props: { lang: code, index: i },
+    }))
+  );
+
+const { lang, index } = Astro.props as { lang: Lang; index: number };
+const t = content[lang];
+const p = PROJECTS[index];
+const next = PROJECTS[(index + 1) % PROJECTS.length];
+const pr = t[p.key];
+const first = Array.isArray(pr.summary) ? pr.summary[0] : pr.summary;
+const desc = first.length > 160 ? `${first.slice(0, 157).trimEnd()}…` : first;
+const Body = { btms: Btms, solar: Solar, plc: Plc, appointment: Booking }[p.key];
+---
+
+<Base lang={lang} path={`projects/${p.slug}/`} page="projects" title={pr.title} description={desc}>
+  <section class="wrap page-head project-head">
+    <a class="ghost back reveal" href={href(lang, "projects/")}><span class="arr" aria-hidden="true">←</span> {t.ui.backToProjects}</a>
+    <p class="label reveal">{String(index + 1).padStart(2, "0")} · {pr.label}</p>
+    <h1 class="h-lg" data-split>{pr.title}</h1>
+    <p class="row-tags reveal">{p.tags}</p>
+  </section>
+
+  <section class="wrap block tight">
+    <Body lang={lang} />
+  </section>
+
+  <section class="wrap block next-link">
+    <a class="big-link reveal" href={href(lang, `projects/${next.slug}/`)}>
+      <span class="label">{t.ui.nextProject}</span>
+      <span class="h-md">{t[next.key].title} <span class="arr" aria-hidden="true">→</span></span>
+    </a>
+  </section>
+</Base>

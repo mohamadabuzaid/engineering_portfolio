@@ -1,0 +1,56 @@
+---
+import { content, SOLAR_MONTHLY, type Lang } from "../../content";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const url = (path: string) => `${base}/${path}`;
+---
+
+<div class="project-detail">
+<div class="project-body">
+  <div class="prose">
+    {t.btms.summary.map((p) => <p>{p}</p>)}
+  </div>
+  <div class="results">
+    <p class="results-title">{t.btms.resultsTitle}</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>{t.btms.table.head.map((h) => <th>{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {
+            t.btms.table.rows.map((row, i) => (
+              <tr class={i === t.btms.table.rows.length - 1 ? "best" : undefined}>
+                {row.map((cell) => (
+                  <td>{cell}</td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="note">{t.btms.resultsNote}</p>
+  </div>
+</div>
+
+<ul class="points">
+  {t.btms.points.map((p) => <li>{p}</li>)}
+</ul>
+
+<div class="figures">
+  {
+    t.btms.figures.map((f) => (
+      <figure class="reveal">
+        <a href={url(f.src)} target="_blank" rel="noopener" title={t.btms.openFull}>
+          <img src={url(f.src)} alt={f.caption} loading="lazy" />
+        </a>
+        <figcaption>{f.caption}</figcaption>
+      </figure>
+    ))
+  }
+</div>
+<p class="tags">Python · NumPy · Matplotlib · Tkinter · MATLAB</p>
+</div>

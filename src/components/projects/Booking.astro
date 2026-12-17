@@ -1,0 +1,65 @@
+---
+import { content, SOLAR_MONTHLY, type Lang } from "../../content";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const url = (path: string) => `${base}/${path}`;
+---
+
+<div class="project-detail">
+<div class="prose">
+  {t.appointment.summary.map((p) => <p>{p}</p>)}
+</div>
+<dl class="stats reveal">
+  {
+    t.appointment.stats.map((st) => (
+      <div>
+        <dt>{st.label}</dt>
+        <dd class="count" data-value={st.value}>{st.value}</dd>
+      </div>
+    ))
+  }
+</dl>
+<ol class="phases">
+  {
+    t.appointment.phases.map((ph, i) => (
+      <li class="reveal" style={`--delay:${i * 120}ms`}>
+        <span class="phase-period">{ph.period}</span>
+        <strong>{ph.title}</strong>
+        <p>{ph.text}</p>
+      </li>
+    ))
+  }
+</ol>
+<div class="results booking-flow reveal">
+  <p class="results-title">{t.appointment.flowTitle}</p>
+  <ol class="flow">
+    {
+      t.appointment.flow.map((f, i) => (
+        <li style={`--i:${i}`}>
+          <span class="step-no">{i + 1}</span>
+          <strong>{f.name}</strong>
+          <small>{f.detail}</small>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+<ul class="points">
+  {t.appointment.points.map((p) => <li>{p}</li>)}
+</ul>
+<div class="figures two">
+  {
+    t.appointment.figures.map((f) => (
+      <figure class="reveal">
+        <a href={url(f.src)} target="_blank" rel="noopener" title={t.btms.openFull}>
+          <img src={url(f.src)} alt={f.caption} loading="lazy" />
+        </a>
+        <figcaption>{f.caption}</figcaption>
+      </figure>
+    ))
+  }
+</div>
+<p class="tags">TypeScript · Next.js · TailwindCSS · Express.js · PostgreSQL · Knex · JWT · Stripe · Twilio · Google Calendar API</p>
+</div>

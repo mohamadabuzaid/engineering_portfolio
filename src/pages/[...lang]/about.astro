@@ -1,0 +1,83 @@
+---
+import Base from "../../layouts/Base.astro";
+import { content, type Lang } from "../../content";
+import { asset, href, langPaths } from "../../site";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = content[lang];
+const alt = { en: "Portrait of Mohamed Abuzaid", fr: "Portrait de Mohamed Abuzaid", tr: "Mohamed Abuzaid'in portresi", ar: "صورة محمد أبوزيد" }[lang];
+---
+
+<Base lang={lang} path="about/" page="about" title={t.nav.about} description={t.hero.intro}>
+  <section class="wrap page-head">
+    <p class="label reveal">{t.hero.role}</p>
+    <h1 class="h-xl" data-split>{t.nav.about}</h1>
+  </section>
+
+  <section class="wrap split intro-split">
+    <img class="portrait big reveal" src={asset("images/mohamed.jpeg")} alt={alt} width="955" height="778" />
+    <div class="reveal" style="--delay:120ms">
+      <p class="lead">{t.hero.intro}</p>
+      <p class="caption">{t.hero.location}</p>
+    </div>
+  </section>
+
+  <section class="wrap block two-col">
+    <h2 class="h-md reveal">{t.sections.education}</h2>
+    <div class="reveal">
+      <p class="item-title">{t.education.school}</p>
+      <p class="body">{t.education.degree}</p>
+      <p class="caption">{t.education.period}</p>
+    </div>
+  </section>
+
+  <section class="wrap block two-col">
+    <h2 class="h-md reveal">{t.sections.skills}</h2>
+    <dl class="list stagger">
+      {
+        t.skills.map((s) => (
+          <div class="reveal">
+            <dt>{s.group}</dt>
+            <dd>{s.items}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="wrap block two-col">
+    <h2 class="h-md reveal">{t.sections.languages}</h2>
+    <dl class="list stagger">
+      {
+        t.languages.map((l) => (
+          <div class="reveal">
+            <dt>{l.name}</dt>
+            <dd>{l.level}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="wrap block two-col">
+    <h2 class="h-md reveal">{t.sections.certificates}</h2>
+    <dl class="list stagger">
+      {
+        t.certificates.map((c) => (
+          <div class="reveal">
+            <dt>{c.name}</dt>
+            <dd>{c.issuer} · {c.date}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="wrap block next-link">
+    <a class="big-link reveal" href={href(lang, "experience/")}>
+      <span class="label">{t.nav.experience}</span>
+      <span class="h-lg">{t.sections.experience} <span class="arr" aria-hidden="true">→</span></span>
+    </a>
+  </section>
+</Base>

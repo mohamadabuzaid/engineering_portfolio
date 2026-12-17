@@ -1,0 +1,21 @@
+---
+import Base from "../../../layouts/Base.astro";
+import ProjectRows from "../../../components/ProjectRows.astro";
+import { content, type Lang } from "../../../content";
+import { langPaths } from "../../../site";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = content[lang];
+---
+
+<Base lang={lang} path="projects/" page="projects" title={t.nav.projects} description={t.ui.workIntro}>
+  <section class="wrap page-head">
+    <p class="label reveal">04 · {t.ui.allProjects}</p>
+    <h1 class="h-xl" data-split>{t.sections.projects}</h1>
+    <p class="lead reveal" style="--delay:200ms">{t.ui.workIntro}</p>
+  </section>
+  <section class="wrap block tight">
+    <ProjectRows lang={lang} />
+  </section>
+</Base>
