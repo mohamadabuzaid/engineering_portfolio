@@ -13,6 +13,7 @@ const url = (path: string) => `${base}/${path}`;
 
 const langLinks: { code: Lang; label: string; href: string }[] = [
   { code: "en", label: "EN", href: url("") },
+  { code: "fr", label: "FR", href: url("fr/") },
   { code: "tr", label: "TR", href: url("tr/") },
   { code: "ar", label: "AR", href: url("ar/") },
 ];
@@ -102,7 +103,7 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
           <img
             class="portrait"
             src={url("images/mohamed.jpeg")}
-            alt={lang === "ar" ? "صورة محمد أبوزيد" : "Portrait of Mohamed Abuzaid"}
+            alt={{ en: "Portrait of Mohamed Abuzaid", fr: "Portrait de Mohamed Abuzaid", tr: "Mohamed Abuzaid'in portresi", ar: "صورة محمد أبوزيد" }[lang]}
             width="955"
             height="778"
           />
@@ -497,7 +498,7 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
       </section>
     </main>
 
-    <button class="to-top" type="button" aria-label={{ en: "Back to top", tr: "Başa dön", ar: "العودة للأعلى" }[lang]}>
+    <button class="to-top" type="button" aria-label={{ en: "Back to top", fr: "Retour en haut", tr: "Başa dön", ar: "العودة للأعلى" }[lang]}>
       <svg viewBox="0 0 48 48" aria-hidden="true">
         <circle class="track" cx="24" cy="24" r="21" />
         <circle class="ring" cx="24" cy="24" r="21" pathLength="100" />
@@ -537,12 +538,15 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
         const lang = root.lang || "en";
         const countUp = (el) => {
           const raw = el.dataset.value;
-          const m = raw.match(/[\d.,]+/);
+          const m = raw.match(/\d[\d.,\u00a0\u202f ]*\d|\d/);
           if (!m) return;
           const tok = m[0];
-          const num = lang === "tr" ? parseFloat(tok.replace(/\./g, "").replace(",", ".")) : parseFloat(tok.replace(/,/g, ""));
-          const dec = (lang === "tr" ? tok.split(",")[1] : tok.split(".")[1])?.length || 0;
-          const fmt = new Intl.NumberFormat(lang === "tr" ? "tr-TR" : "en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+          const comma = lang === "tr" || lang === "fr";
+          const clean = comma ? tok.replace(/[.\s\u00a0\u202f]/g, "").replace(",", ".") : tok.replace(/,/g, "");
+          const num = parseFloat(clean);
+          const dec = clean.split(".")[1]?.length || 0;
+          const locale = { tr: "tr-TR", fr: "fr-FR" }[lang] || "en-US";
+          const fmt = new Intl.NumberFormat(locale, { minimumFractionDigits: dec, maximumFractionDigits: dec });
           const t0 = performance.now(), dur = 1600;
           const frame = (now) => {
             const p = Math.min(1, (now - t0) / dur);

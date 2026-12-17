@@ -1,4 +1,4 @@
-export type Lang = "en" | "tr" | "ar";
+export type Lang = "en" | "fr" | "tr" | "ar";
 
 export const LINKS = {
   email: "mohamedabouzeid1350@gmail.com",
@@ -730,5 +730,209 @@ export const content: Record<Lang, Content> = {
       copied: "تم النسخ",
     },
     footer: "محمد أبوزيد · قونيا، 2026",
+  },
+
+  fr: {
+    dir: "ltr",
+    htmlLang: "fr",
+    meta: {
+      title: "Mohamed Abuzaid · Génie électrique et électronique",
+      description:
+        "Mohamed Abuzaid, étudiant en génie électrique et électronique à l'Université Selçuk. Projets en automatique, énergie solaire, automates programmables et développement web.",
+    },
+    nav: { projects: "Projets", experience: "Expérience", about: "À propos", contact: "Contact" },
+    hero: {
+      role: "Étudiant en génie électrique et électronique, Université Selçuk",
+      intro:
+        "Je suis en dernière année à Konya. La plupart de mes travaux se situent là où les mathématiques de l'ingénieur deviennent du code qui fonctionne : systèmes de commande, simulation et applications web. J'écris surtout en Python, C et C#, et j'ai développé un système de réservation full-stack avec Next.js et Express.js pendant mon stage chez Entegre Yazılım.",
+      cv: "Télécharger le CV",
+      email: "M'écrire",
+      location: "Konya, Turquie",
+    },
+    sections: {
+      projects: "Projets",
+      experience: "Expérience",
+      education: "Formation",
+      certificates: "Certificats",
+      skills: "Compétences",
+      languages: "Langues",
+      contact: "Contact",
+    },
+    btms: {
+      label: "Projet de cours · Automne 2026",
+      title: "Régulation PID de la température d'une cellule lithium-ion",
+      summary: [
+        "Une cellule lithium-ion chauffe vite sous fort courant, et au-delà d'environ 45 °C elle vieillit plus vite et devient dangereuse. J'ai modélisé une cellule 18650 sur une plaque de refroidissement liquide comme un système thermique à paramètres localisés, avec une résistance interne qui varie avec la température.",
+        "J'ai ensuite conçu un régulateur PID avec anti-windup qui fixe le niveau de la pompe/du ventilateur, et je l'ai comparé à une commande tout-ou-rien et à l'absence de refroidissement, dans quatre scénarios : décharge à 3C, ambiance à 35 °C, profil de conduite pulsé et charge rapide à 2C.",
+      ],
+      resultsTitle: "Résultat en décharge 3C, ambiance 25 °C, consigne 30 °C",
+      resultsNote: "Le temps de stabilisation est le temps nécessaire pour que la température reste dans la bande cible.",
+      table: {
+        head: ["Régulateur", "Temp. max.", "Stabilisation", "Erreur statique"],
+        rows: [
+          ["Sans refroidissement", "49,1 °C", "jamais stable", "18,5 K"],
+          ["Tout-ou-rien", "30,5 °C", "1131 s", "0,26 K"],
+          ["PID", "30,4 °C", "131 s", "0"],
+        ],
+      },
+      points: [
+        "Simulation avec un solveur Runge–Kutta d'ordre 4, écrite en Python (NumPy, Matplotlib)",
+        "Interface graphique Tkinter avec un curseur par paramètre, trois onglets (réponse temporelle, analyse linéaire, balayage de paramètres) et export PNG/CSV",
+        "Linéarisation autour du point de fonctionnement : G(s) = −25,7 / (231,4 s + 1), vérifiée avec les diagrammes de Bode et des pôles",
+        "Tests de validation : équilibre, conservation de l'énergie et accord avec la solution analytique",
+        "Même modèle refait dans MATLAB, avec un rapport écrit basé sur 20 articles scientifiques",
+      ],
+      figures: [
+        { src: figures.block, caption: "Schéma-bloc en boucle fermée" },
+        { src: figures.comparison, caption: "PID, tout-ou-rien et sans refroidissement" },
+        { src: figures.gui, caption: "L'interface Python" },
+      ],
+      openFull: "Ouvrir en taille réelle",
+    },
+    solar: {
+      label: "Projet de cours · Énergies renouvelables · Automne 2026",
+      title: "Centrale solaire au sol de 981 kWc pour Wad Madani, Soudan",
+      summary:
+        "J'ai conçu une centrale solaire raccordée au réseau sur un terrain de 1,2 hectare près de Wad Madani, à partir de 20 ans de données météo locales (2001–2020). J'ai placé 1 800 modules dans PV*SOL premium, dimensionné les onduleurs et les chaînes, lancé une simulation sur une année complète, puis dessiné le plan de masse, une coupe type de rangée et le schéma unifilaire dans AutoCAD.",
+      stats: [
+        { value: "981 kWc", label: "puissance DC" },
+        { value: "1\u202f959 MWh", label: "énergie par an" },
+        { value: "1\u202f997", label: "kWh par kWc" },
+        { value: "85,6 %", label: "ratio de performance" },
+      ],
+      points: [
+        "1 800 modules de 545 W sur 360 tables fixes, inclinées à 25° plein sud, avec un pas de 2,78 m entre rangées",
+        "8 onduleurs Huawei SUN2000-100KTL (800 kW AC, ratio DC/AC 1,23), 10 chaînes chacun, surtout de 23 modules",
+        "Espacement des rangées vérifié : même à midi le 21 décembre, l'ombre d'une rangée s'arrête avant la suivante",
+        "La production est la plus faible en juillet–août, pendant la saison des pluies, et la plus forte en mars",
+      ],
+      monthlyTitle: "Énergie simulée par mois (MWh)",
+      months: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+      figures: [
+        { src: solarFigures.layout3d, caption: "Implantation PV*SOL, 360 tables" },
+        { src: solarFigures.pv01, caption: "PV-01 Plan de masse (AutoCAD)" },
+        { src: solarFigures.pv02, caption: "PV-02 Coupe type de rangée (AutoCAD)" },
+        { src: solarFigures.pv03, caption: "PV-03 Schéma unifilaire (AutoCAD)" },
+      ],
+      download: "Télécharger les plans (PDF)",
+    },
+    plc: {
+      label: "Projet de cours · Automatisation industrielle · Printemps 2026",
+      title: "Commande par automate d'une ligne de dosage chimique et de conditionnement",
+      summary: [
+        "Une cuve reçoit deux liquides l'un après l'autre, les mélange et les chauffe, puis remplit des boîtes sur un convoyeur. J'ai écrit toute la séquence en langage à contacts (ladder) pour un Siemens S7-1200 dans TIA Portal et vérifié chaque réseau en visualisation en ligne.",
+        "La partie difficile était la logique de sécurité : un arrêt normal met la ligne en pause et reprend à la même étape, mais un arrêt d'urgence ou une surpression coupe tout, fait clignoter l'alarme et la sirène selon des cycles séparés, et renvoie le procédé à la première étape.",
+      ],
+      stats: [
+        { value: "12", label: "réseaux ladder" },
+        { value: "17", label: "entrées/sorties" },
+        { value: "9", label: "temporisations TON" },
+        { value: "10", label: "scénarios automate résolus" },
+      ],
+      points: [
+        "Logique séquentielle avec bits mémoire (M10.0–M10.3) : l'automate sait toujours dans quelle phase il se trouve",
+        "Verrouillage : le chauffage ne fonctionne que si le mélangeur tourne, et se coupe immédiatement s'il s'arrête",
+        "Le convoyeur avance 5 s et s'arrête 2 s grâce à deux temporisations TON en cascade ; un compteur CTU arrête la ligne à 12 boîtes et se remet à zéro quand la cuve est vide",
+        "Voyant d'alarme (1 s allumé / 1 s éteint) et sirène (3 s / 2 s) pilotés par des paires de temporisations indépendantes",
+        "Même méthode appliquée à neuf autres installations : traitement des eaux usées, pasteurisation et embouteillage du lait, ensachage de ciment, revêtement de métaux et traitement thermique de l'acier",
+      ],
+      diagramTitle: "Cycle du procédé (animé)",
+      steps: [
+        { name: "Remplissage A", detail: "V1 ouverte jusqu'à S2 · attente 3 s" },
+        { name: "Remplissage B", detail: "V2 ouverte jusqu'à S1" },
+        { name: "Mélange et chauffe", detail: "M1 en marche · G après 4 s · arrêt à T, M1 +3 s" },
+        { name: "Vidange", detail: "V3 ouverte · M2 5 s marche / 2 s arrêt · 12 boîtes" },
+      ],
+      safety: "P = 1 ou arrêt d'urgence → toutes les sorties coupées · alarme 1 s/1 s · sirène 3 s/2 s · reprise à l'étape 1",
+      figures: [
+        { src: "images/plc/heater-interlock.png", caption: "Réseau 6 : chauffage temporisé de 4 s avec verrouillage du mélangeur" },
+        { src: "images/plc/conveyor-cycle.png", caption: "Réseau 9 : cycle du convoyeur, 5 s marche / 2 s arrêt" },
+        { src: "images/plc/box-counter.png", caption: "Réseau 10 : compteur de boîtes CTU, arrêt à 12" },
+        { src: "images/plc/alarm-flasher.png", caption: "Réseau 11 : clignotement de l'alarme en visualisation en ligne" },
+      ],
+    },
+    appointment: {
+      label: "Projet de stage · Entegre Yazılım",
+      title: "Système de prise de rendez-vous en ligne",
+      summary:
+        "Un système de réservation pour une entreprise : le client choisit un créneau libre, paie un acompte et reçoit une facture, tandis que le personnel gère tout depuis un panneau d'administration. Développé en deux phases, avec un frontend Next.js et un backend Express.js + PostgreSQL.",
+      points: [
+        "Connexion avec JWT et rôles séparés pour les clients et les administrateurs",
+        "Paiements Stripe, y compris des acomptes partiels",
+        "Synchronisation bidirectionnelle avec Google Agenda : les créneaux réservés disparaissent aussitôt",
+        "Factures PDF avec PDFKit, et notifications par SMS (Twilio) et e-mail (Nodemailer)",
+      ],
+    },
+    experience: [
+      {
+        role: "Stagiaire ingénieur logiciel",
+        org: "Entegre Yazılım",
+        period: "Stage",
+        text: "J'ai développé le système de rendez-vous en ligne présenté dans les projets ci-dessous, en travaillant à la fois sur le frontend et le backend.",
+      },
+      {
+        role: "Secrétaire général",
+        org: "Union des étudiants africains de Konya (AFROKONYA)",
+        period: "déc. 2024 – aujourd'hui",
+        text: "Je gère le travail quotidien et les événements de l'union, et je représente les étudiants africains lors des événements de l'université et de la ville.",
+      },
+      {
+        role: "Secrétaire culturel et social",
+        org: "Union des étudiants soudanais de Konya",
+        period: "août 2023 – août 2024",
+        text: "J'ai organisé des événements culturels et sociaux et maintenu le lien entre les membres et l'union.",
+      },
+    ],
+    education: {
+      school: "Université Selçuk",
+      degree: "Licence en génie électrique et électronique · dernière année",
+      period: "2022 – aujourd'hui",
+    },
+    certificates: [
+      { name: "Introduction au deep learning", issuer: "BTK Akademi", date: "mars 2026" },
+      { name: "Anglais", issuer: "BTK Akademi", date: "avr. 2026" },
+      { name: "Formation d'expert en commerce extérieur", issuer: "TADD", date: "févr. – mars 2025" },
+    ],
+    skills: [
+      { group: "Programmation", items: "Python, C, C#, TypeScript" },
+      { group: "Web", items: "Next.js, Express.js, PostgreSQL, HTML/CSS" },
+      { group: "Ingénierie", items: "MATLAB, AutoCAD, PV*SOL, régulation PID et automatique" },
+      { group: "Outils", items: "Git, GitHub, montage vidéo" },
+    ],
+    languages: [
+      { name: "Arabe", level: "Langue maternelle" },
+      { name: "Turc", level: "C1" },
+      { name: "Anglais", level: "C1" },
+    ],
+    contact: {
+      text: "Je recherche un stage en développement logiciel pour le semestre de printemps 2027. Le plus rapide pour me joindre est l'e-mail.",
+      email: "E-mail",
+      linkedin: "LinkedIn",
+      github: "GitHub",
+      status: "Disponible pour un stage au printemps 2027",
+      formLabel: "Message",
+      formTitle: "Envoyez-moi un message",
+      name: "Nom",
+      namePh: "Votre nom",
+      yourEmail: "E-mail",
+      emailPh: "vous@entreprise.com",
+      subject: "Objet",
+      subjectPh: "Proposition de stage",
+      message: "Message",
+      messagePh: "Bonjour Mohamed, j'aimerais vous parler de…",
+      send: "Envoyer le message",
+      sendNote: "Ouvre votre messagerie avec le message prêt à être envoyé.",
+      sent: "Votre messagerie devrait s'ouvrir. Sinon, écrivez-moi directement à l'adresse ci-contre.",
+      channelsLabel: "Canaux",
+      channelsTitle: "Retrouvez-moi ici",
+      linkedinSub: "Réseau professionnel",
+      location: "Localisation",
+      locationSub: "Konya, Turquie · GMT+3",
+      cv: "CV",
+      cvSub: "Télécharger le PDF · 1 page",
+      copy: "Copier",
+      copied: "Copié",
+    },
+    footer: "Mohamed Abuzaid · Konya, 2026",
   },
 };
