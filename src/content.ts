@@ -63,8 +63,13 @@ export interface Content {
   appointment: {
     label: string;
     title: string;
-    summary: string;
+    summary: string[];
+    stats: { value: string; label: string }[];
+    phases: { period: string; title: string; text: string }[];
+    flowTitle: string;
+    flow: { name: string; detail: string }[];
     points: string[];
+    figures: { src: string; caption: string }[];
   };
   experience: { role: string; org: string; period: string; text: string }[];
   education: { school: string; degree: string; period: string };
@@ -240,22 +245,49 @@ export const content: Record<Lang, Content> = {
       ],
     },
     appointment: {
-      label: "Internship project · Entegre Yazılım",
-      title: "Online appointment system",
-      summary:
-        "A booking system for a business: customers choose a free time slot, pay a deposit and receive an invoice, while staff manage everything from an admin panel. Built in two phases with a Next.js frontend and an Express.js + PostgreSQL backend.",
+      label: "Internship project · Entegre Yazılım · Jun – Aug 2025",
+      title: "Online appointment system (RandevuPro)",
+      summary: [
+        "A booking platform for service businesses: a customer picks a free time slot, pays a deposit online and gets a PDF invoice by email, while the business manages bookings, staff and income from an admin panel.",
+        "I built it over two internships at Entegre Yazılım, 40 working days in total. In the first I set up the Next.js + TailwindCSS interface and a REST API in Express.js. In the second I moved the data to PostgreSQL and added authentication, payments, notifications, calendar sync and reporting.",
+      ],
+      stats: [
+        { value: "40", label: "working days" },
+        { value: "5", label: "database tables" },
+        { value: "3", label: "user roles" },
+        { value: "3", label: "interface languages" },
+      ],
+      phases: [
+        { period: "Phase 1 · Jun 30 – Jul 28, 2025", title: "Interface and core API", text: "Project setup with TypeScript, TailwindCSS and ESLint; home page, navbar and booking form; Express.js endpoints to create, list, update and delete appointments; user–appointment relations, form validation and Postman tests." },
+        { period: "Phase 2 · Jul 29 – Aug 25, 2025", title: "Payments, security and admin tools", text: "PostgreSQL schema with Knex migrations and indexes; register/login with bcrypt and JWT; Stripe deposits with webhook confirmation; PDF invoices, email and SMS; Google Calendar; admin charts and sub-admin roles; Turkish, English and Arabic interface." },
+      ],
+      flowTitle: "What happens when a customer books (animated)",
+      flow: [
+        { name: "Pick a slot", detail: "react-big-calendar" },
+        { name: "Conflict check", detail: "SQL transaction" },
+        { name: "Pay deposit", detail: "Stripe PaymentIntent" },
+        { name: "Confirm", detail: "signed webhook" },
+        { name: "Invoice", detail: "PDFKit + email" },
+        { name: "Notify", detail: "SMS · Google Calendar" },
+      ],
       points: [
-        "Login with JWT and separate roles for customers and administrators",
-        "Stripe payments, including partial deposits",
-        "Two-way Google Calendar sync so booked slots disappear straight away",
-        "PDF invoices with PDFKit, plus SMS (Twilio) and email (Nodemailer) notifications",
+        "Double bookings are blocked: the overlap check and the insert run inside one database transaction, so two requests at the same moment cannot take the same slot",
+        "Passwords are stored only as bcrypt hashes (12 salt rounds); a JWT middleware protects every private endpoint, with customer, admin and sub-admin roles",
+        "Stripe PaymentIntent for deposits or full payment; the webhook verifies Stripe's signature, marks the payment as paid and triggers the invoice",
+        "Invoices generated with PDFKit and sent as an email attachment (Nodemailer); short SMS alerts through Twilio",
+        "Bookings added to the customer's Google Calendar through OAuth 2.0",
+        "Admin dashboard with monthly revenue and booking-status charts (Recharts); responsive layout and i18next translations",
+      ],
+      figures: [
+        { src: "images/appointment/home.png", caption: "RandevuPro home page" },
+        { src: "images/appointment/features.png", caption: "Feature overview: bookings, subscriptions, deposits, reports" },
       ],
     },
     experience: [
       {
         role: "Software Engineering Intern",
         org: "Entegre Yazılım",
-        period: "Internship",
+        period: "Jun – Aug 2025",
         text: "Built the online appointment system described in the projects below, working on both the frontend and the backend.",
       },
       {
@@ -444,22 +476,49 @@ export const content: Record<Lang, Content> = {
       ],
     },
     appointment: {
-      label: "Staj projesi · Entegre Yazılım",
-      title: "Online randevu sistemi",
-      summary:
-        "Bir işletme için randevu sistemi: müşteri boş bir saat seçer, ön ödeme yapar ve faturasını alır; çalışanlar her şeyi yönetim panelinden yönetir. Next.js ön yüzü ve Express.js + PostgreSQL arka ucu ile iki aşamada geliştirildi.",
+      label: "Staj projesi · Entegre Yazılım · Haziran – Ağustos 2025",
+      title: "Online randevu sistemi (RandevuPro)",
+      summary: [
+        "Hizmet veren işletmeler için bir randevu platformu: müşteri boş bir saat seçer, kaporayı online öder ve PDF faturasını e-posta ile alır; işletme ise randevuları, çalışanları ve gelirini yönetim panelinden takip eder.",
+        "Projeyi Entegre Yazılım'daki iki stajım boyunca, toplam 40 iş gününde geliştirdim. İlk stajda Next.js + TailwindCSS arayüzünü ve Express.js ile REST API'yi kurdum. İkinci stajda verileri PostgreSQL'e taşıdım; kimlik doğrulama, ödeme, bildirim, takvim senkronizasyonu ve raporlama ekledim.",
+      ],
+      stats: [
+        { value: "40", label: "iş günü" },
+        { value: "5", label: "veritabanı tablosu" },
+        { value: "3", label: "kullanıcı rolü" },
+        { value: "3", label: "arayüz dili" },
+      ],
+      phases: [
+        { period: "1. aşama · 30 Haz – 28 Tem 2025", title: "Arayüz ve temel API", text: "TypeScript, TailwindCSS ve ESLint ile proje kurulumu; ana sayfa, menü ve randevu formu; randevu oluşturma, listeleme, güncelleme ve silme için Express.js endpointleri; kullanıcı–randevu ilişkisi, form doğrulama ve Postman testleri." },
+        { period: "2. aşama · 29 Tem – 25 Ağu 2025", title: "Ödeme, güvenlik ve yönetim araçları", text: "Knex migration ve indexlerle PostgreSQL şeması; bcrypt ve JWT ile kayıt/giriş; webhook ile onaylanan Stripe kapora ödemesi; PDF fatura, e-posta ve SMS; Google Takvim; yönetici grafikleri ve alt admin rolleri; Türkçe, İngilizce ve Arapça arayüz." },
+      ],
+      flowTitle: "Müşteri randevu aldığında ne oluyor (animasyonlu)",
+      flow: [
+        { name: "Saat seçimi", detail: "react-big-calendar" },
+        { name: "Çakışma kontrolü", detail: "SQL transaction" },
+        { name: "Kapora", detail: "Stripe PaymentIntent" },
+        { name: "Onay", detail: "imzalı webhook" },
+        { name: "Fatura", detail: "PDFKit + e-posta" },
+        { name: "Bildirim", detail: "SMS · Google Takvim" },
+      ],
       points: [
-        "JWT ile giriş, müşteri ve yönetici için ayrı roller",
-        "Kısmi ön ödeme dahil Stripe ile ödeme",
-        "Dolu saatlerin anında kapanması için iki yönlü Google Takvim senkronizasyonu",
-        "PDFKit ile PDF fatura, Twilio ile SMS ve Nodemailer ile e-posta bildirimleri",
+        "Çift randevu engellenir: çakışma kontrolü ve kayıt tek bir veritabanı transaction'ı içinde yapılır, böylece aynı anda gelen iki istek aynı saati alamaz",
+        "Şifreler yalnızca bcrypt hash'i olarak saklanır (12 salt round); JWT middleware'i tüm korumalı endpointleri kontrol eder; müşteri, admin ve alt admin rolleri vardır",
+        "Kapora veya tam ödeme için Stripe PaymentIntent; webhook Stripe imzasını doğrular, ödemeyi tamamlandı olarak işaretler ve faturayı tetikler",
+        "PDFKit ile oluşturulan fatura e-posta eki olarak gönderilir (Nodemailer); Twilio ile kısa SMS bildirimleri",
+        "Randevular OAuth 2.0 ile müşterinin Google Takvim'ine eklenir",
+        "Aylık gelir ve randevu durumu grafikleri olan yönetici paneli (Recharts); responsive tasarım ve i18next ile çeviri",
+      ],
+      figures: [
+        { src: "images/appointment/home.png", caption: "RandevuPro ana sayfası" },
+        { src: "images/appointment/features.png", caption: "Özellikler: randevu, abonelik, kapora, raporlama" },
       ],
     },
     experience: [
       {
         role: "Yazılım Stajyeri",
         org: "Entegre Yazılım",
-        period: "Staj",
+        period: "Haz – Ağu 2025",
         text: "Aşağıdaki projelerde yer alan online randevu sistemini geliştirdim; hem ön yüz hem arka uç tarafında çalıştım.",
       },
       {
@@ -648,22 +707,49 @@ export const content: Record<Lang, Content> = {
       ],
     },
     appointment: {
-      label: "مشروع تدريب · Entegre Yazılım",
-      title: "نظام حجز مواعيد أونلاين",
-      summary:
-        "نظام حجوزات لنشاط تجاري: يختار العميل موعداً متاحاً ويدفع عربوناً ويستلم فاتورة، ويدير الموظفون كل شيء من لوحة تحكم. بُني على مرحلتين بواجهة Next.js وخادم Express.js مع PostgreSQL.",
+      label: "مشروع تدريب · Entegre Yazılım · يونيو – أغسطس 2025",
+      title: "نظام حجز مواعيد أونلاين (RandevuPro)",
+      summary: [
+        "منصة حجوزات للأنشطة الخدمية: يختار العميل موعداً متاحاً، ويدفع العربون أونلاين، وتصله فاتورة PDF على بريده، بينما يدير صاحب العمل الحجوزات والموظفين والدخل من لوحة التحكم.",
+        "طوّرته خلال تدريبين في Entegre Yazılım بمجموع 40 يوم عمل. في الأول بنيت الواجهة بـ Next.js وTailwindCSS وواجهة REST API بـ Express.js. وفي الثاني نقلت البيانات إلى PostgreSQL وأضفت تسجيل الدخول والدفع والإشعارات ومزامنة التقويم والتقارير.",
+      ],
+      stats: [
+        { value: "40", label: "يوم عمل" },
+        { value: "5", label: "جداول قاعدة بيانات" },
+        { value: "3", label: "أدوار مستخدمين" },
+        { value: "3", label: "لغات للواجهة" },
+      ],
+      phases: [
+        { period: "المرحلة 1 · 30 يونيو – 28 يوليو 2025", title: "الواجهة والـ API الأساسية", text: "تجهيز المشروع بـ TypeScript وTailwindCSS وESLint؛ الصفحة الرئيسية والقائمة ونموذج الحجز؛ endpoints في Express.js لإنشاء المواعيد وعرضها وتعديلها وحذفها؛ ربط المستخدم بالمواعيد، والتحقق من النموذج، واختبارات Postman." },
+        { period: "المرحلة 2 · 29 يوليو – 25 أغسطس 2025", title: "الدفع والأمان وأدوات الإدارة", text: "قاعدة PostgreSQL مع Knex migrations وفهارس؛ تسجيل ودخول بـ bcrypt وJWT؛ عربون عبر Stripe يتأكد بـ webhook؛ فواتير PDF وبريد وSMS؛ تقويم Google؛ رسوم بيانية للإدارة وصلاحيات مشرف فرعي؛ واجهة بالتركية والإنجليزية والعربية." },
+      ],
+      flowTitle: "ماذا يحدث عندما يحجز العميل (متحرك)",
+      flow: [
+        { name: "اختيار الموعد", detail: "react-big-calendar" },
+        { name: "فحص التعارض", detail: "SQL transaction" },
+        { name: "دفع العربون", detail: "Stripe PaymentIntent" },
+        { name: "التأكيد", detail: "webhook موقّع" },
+        { name: "الفاتورة", detail: "PDFKit + بريد" },
+        { name: "الإشعار", detail: "SMS · تقويم Google" },
+      ],
       points: [
-        "تسجيل دخول بـ JWT مع صلاحيات منفصلة للعملاء والإدارة",
-        "دفع عبر Stripe مع دعم العربون",
-        "مزامنة باتجاهين مع تقويم Google حتى تختفي المواعيد المحجوزة فوراً",
-        "فواتير PDF عبر PDFKit، وإشعارات SMS عبر Twilio وبريد إلكتروني عبر Nodemailer",
+        "منع الحجز المزدوج: فحص التداخل والإضافة يتمّان داخل transaction واحدة، فلا يمكن لطلبين في نفس اللحظة أخذ نفس الموعد",
+        "كلمات المرور تُحفظ كـ hash فقط عبر bcrypt (12 جولة salt)، وmiddleware بـ JWT يحمي كل endpoint خاص، مع أدوار عميل ومدير ومشرف فرعي",
+        "Stripe PaymentIntent للعربون أو الدفع الكامل؛ الـ webhook يتحقق من توقيع Stripe ويثبّت الدفع ثم يُطلق الفاتورة",
+        "فواتير بـ PDFKit تُرسل كمرفق في البريد (Nodemailer)، وتنبيهات SMS قصيرة عبر Twilio",
+        "إضافة المواعيد إلى تقويم Google الخاص بالعميل عبر OAuth 2.0",
+        "لوحة إدارة فيها رسوم للدخل الشهري وحالات الحجوزات (Recharts)، وتصميم متجاوب وترجمة عبر i18next",
+      ],
+      figures: [
+        { src: "images/appointment/home.png", caption: "الصفحة الرئيسية لـ RandevuPro" },
+        { src: "images/appointment/features.png", caption: "المزايا: الحجز، الاشتراكات، العربون، التقارير" },
       ],
     },
     experience: [
       {
         role: "متدرب هندسة برمجيات",
         org: "Entegre Yazılım",
-        period: "تدريب",
+        period: "يونيو – أغسطس 2025",
         text: "بنيت نظام حجز المواعيد المذكور في المشاريع أدناه، وعملت على الواجهة والخادم معاً.",
       },
       {
@@ -852,22 +938,49 @@ export const content: Record<Lang, Content> = {
       ],
     },
     appointment: {
-      label: "Projet de stage · Entegre Yazılım",
-      title: "Système de prise de rendez-vous en ligne",
-      summary:
-        "Un système de réservation pour une entreprise : le client choisit un créneau libre, paie un acompte et reçoit une facture, tandis que le personnel gère tout depuis un panneau d'administration. Développé en deux phases, avec un frontend Next.js et un backend Express.js + PostgreSQL.",
+      label: "Projet de stage · Entegre Yazılım · juin – août 2025",
+      title: "Système de prise de rendez-vous en ligne (RandevuPro)",
+      summary: [
+        "Une plateforme de réservation pour les entreprises de services : le client choisit un créneau libre, paie un acompte en ligne et reçoit une facture PDF par e-mail, tandis que l'entreprise gère les réservations, le personnel et les revenus depuis un panneau d'administration.",
+        "Je l'ai développée au cours de deux stages chez Entegre Yazılım, soit 40 jours ouvrés. Pendant le premier, j'ai mis en place l'interface Next.js + TailwindCSS et une API REST en Express.js. Pendant le second, j'ai migré les données vers PostgreSQL et ajouté l'authentification, les paiements, les notifications, la synchronisation d'agenda et les rapports.",
+      ],
+      stats: [
+        { value: "40", label: "jours ouvrés" },
+        { value: "5", label: "tables de base de données" },
+        { value: "3", label: "rôles utilisateur" },
+        { value: "3", label: "langues d'interface" },
+      ],
+      phases: [
+        { period: "Phase 1 · 30 juin – 28 juil. 2025", title: "Interface et API de base", text: "Mise en place du projet avec TypeScript, TailwindCSS et ESLint ; page d'accueil, barre de navigation et formulaire de réservation ; endpoints Express.js pour créer, lister, modifier et supprimer des rendez-vous ; relation utilisateur–rendez-vous, validation des formulaires et tests Postman." },
+        { period: "Phase 2 · 29 juil. – 25 août 2025", title: "Paiements, sécurité et outils d'administration", text: "Schéma PostgreSQL avec migrations Knex et index ; inscription/connexion avec bcrypt et JWT ; acomptes Stripe confirmés par webhook ; factures PDF, e-mail et SMS ; Google Agenda ; graphiques d'administration et rôles de sous-administrateur ; interface en turc, anglais et arabe." },
+      ],
+      flowTitle: "Ce qui se passe lors d'une réservation (animé)",
+      flow: [
+        { name: "Choix du créneau", detail: "react-big-calendar" },
+        { name: "Contrôle des conflits", detail: "transaction SQL" },
+        { name: "Acompte", detail: "Stripe PaymentIntent" },
+        { name: "Confirmation", detail: "webhook signé" },
+        { name: "Facture", detail: "PDFKit + e-mail" },
+        { name: "Notification", detail: "SMS · Google Agenda" },
+      ],
       points: [
-        "Connexion avec JWT et rôles séparés pour les clients et les administrateurs",
-        "Paiements Stripe, y compris des acomptes partiels",
-        "Synchronisation bidirectionnelle avec Google Agenda : les créneaux réservés disparaissent aussitôt",
-        "Factures PDF avec PDFKit, et notifications par SMS (Twilio) et e-mail (Nodemailer)",
+        "Les doubles réservations sont bloquées : le contrôle de chevauchement et l'insertion se font dans une même transaction, donc deux requêtes simultanées ne peuvent pas prendre le même créneau",
+        "Les mots de passe ne sont stockés que sous forme de hachés bcrypt (12 tours de sel) ; un middleware JWT protège chaque endpoint privé, avec les rôles client, administrateur et sous-administrateur",
+        "Stripe PaymentIntent pour l'acompte ou le paiement complet ; le webhook vérifie la signature Stripe, marque le paiement comme réglé et déclenche la facture",
+        "Factures générées avec PDFKit et envoyées en pièce jointe (Nodemailer) ; courtes alertes SMS via Twilio",
+        "Rendez-vous ajoutés à l'agenda Google du client via OAuth 2.0",
+        "Tableau de bord avec graphiques du chiffre d'affaires mensuel et des statuts de réservation (Recharts) ; mise en page responsive et traductions i18next",
+      ],
+      figures: [
+        { src: "images/appointment/home.png", caption: "Page d'accueil de RandevuPro" },
+        { src: "images/appointment/features.png", caption: "Aperçu des fonctions : réservations, abonnements, acomptes, rapports" },
       ],
     },
     experience: [
       {
         role: "Stagiaire ingénieur logiciel",
         org: "Entegre Yazılım",
-        period: "Stage",
+        period: "juin – août 2025",
         text: "J'ai développé le système de rendez-vous en ligne présenté dans les projets ci-dessous, en travaillant à la fois sur le frontend et le backend.",
       },
       {
