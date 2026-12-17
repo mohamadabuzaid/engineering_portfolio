@@ -14,6 +14,7 @@ export interface Content {
   hero: {
     role: string;
     intro: string;
+    cv: string;
     email: string;
     location: string;
   };
@@ -93,6 +94,7 @@ export const content: Record<Lang, Content> = {
       role: "Electrical & Electronics Engineering student, Selçuk University",
       intro:
         "I'm a third-year student in Konya. Most of my work sits where engineering maths turns into working code: control systems, simulation, and web applications. I write mainly in Python, C and C#, and I built a full-stack booking system with Next.js and Express.js during my internship at Entegre Yazılım.",
+      cv: "Download CV",
       email: "Email me",
       location: "Konya, Türkiye",
     },
@@ -238,6 +240,7 @@ export const content: Record<Lang, Content> = {
       role: "Elektrik-Elektronik Mühendisliği öğrencisi, Selçuk Üniversitesi",
       intro:
         "Konya'da 3. sınıf öğrencisiyim. En çok mühendislik matematiğinin çalışan koda dönüştüğü işleri seviyorum: kontrol sistemleri, simülasyon ve web uygulamaları. Çoğunlukla Python, C ve C# ile yazıyorum. Entegre Yazılım'daki stajımda Next.js ve Express.js ile full-stack bir randevu sistemi geliştirdim.",
+      cv: "CV'yi indir",
       email: "E-posta gönder",
       location: "Konya, Türkiye",
     },
@@ -383,6 +386,7 @@ export const content: Record<Lang, Content> = {
       role: "طالب هندسة كهربائية وإلكترونية، جامعة سلجوق",
       intro:
         "أدرس في السنة الثالثة في قونيا. أكثر ما يشدّني هو اللحظة التي تتحول فيها معادلات الهندسة إلى كود يعمل: أنظمة التحكم، والمحاكاة، وتطبيقات الويب. أكتب غالباً بـ Python وC وC#، وخلال تدريبي في Entegre Yazılım بنيت نظام حجوزات متكامل باستخدام Next.js وExpress.js.",
+      cv: "تحميل السيرة الذاتية",
       email: "راسلني",
       location: "قونيا، تركيا",
     },
