@@ -142,14 +142,17 @@ main > * {
 
 .hero {
   display: grid;
-  grid-template-columns: 1fr 300px;
+  grid-template-columns: 1fr 220px;
   gap: 56px;
+  position: relative;
   align-items: center;
   padding-block: 72px 64px;
 }
 
 h1 {
-  background: var(--gradient);
+  background: linear-gradient(120deg, #818cf8, #c084fc, #38bdf8, #818cf8);
+  background-size: 250% 100%;
+  animation: shimmer 9s ease-in-out infinite;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -239,14 +242,42 @@ html[dir="rtl"] h1 {
   color: var(--muted);
 }
 
+.portrait-wrap {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  justify-self: center;
+  border-radius: 50%;
+  padding: 4px;
+}
+
+.portrait-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #6366f1, #a855f7, #38bdf8, transparent 70%, #6366f1);
+  animation: spin 6s linear infinite;
+}
+
+.portrait-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(99 102 241 / 0.35), transparent 70%);
+  z-index: -1;
+  animation: breathe 5s ease-in-out infinite;
+}
+
 .portrait {
-  box-shadow: 0 0 0 1px rgb(129 140 248 / 0.35), 0 20px 60px rgb(99 102 241 / 0.25);
-  width: 300px;
-  height: 360px;
+  position: relative;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: 46% 20%;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
+  object-position: 46% 22%;
+  border-radius: 50%;
+  border: 4px solid var(--bg);
 }
 
 /* Sections */
@@ -699,12 +730,11 @@ html[dir="rtl"] .contact-list a {
     padding-block: 44px;
   }
 
-  .portrait {
+  .portrait-wrap {
     order: -1;
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    object-position: 46% 18%;
+    width: 130px;
+    height: 130px;
+    justify-self: start;
   }
 
   .project {
@@ -773,5 +803,282 @@ html[dir="rtl"] .contact-list a {
   .topbar,
   .actions {
     display: none;
+  }
+}
+
+/* ---------- Section numbers ---------- */
+.section-title.main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+}
+
+.section-title.main::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+
+html[dir="rtl"] .section-title.main::after {
+  background: linear-gradient(270deg, var(--line), transparent);
+}
+
+.section-title .num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  border: 1px solid rgb(129 140 248 / 0.35);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+/* ---------- Scroll progress ---------- */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 20;
+  background: linear-gradient(90deg, #6366f1, #a855f7, #38bdf8);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+html[dir="rtl"] .progress {
+  transform-origin: right;
+}
+
+/* ---------- Active menu link ---------- */
+.nav a {
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -6px 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.nav a.active {
+  color: var(--ink);
+}
+
+.nav a.active::after,
+.nav a:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Circuit background ---------- */
+.circuit {
+  position: absolute;
+  inset: -40px -10% -20px 30%;
+  width: 80%;
+  height: calc(100% + 60px);
+  z-index: -1;
+  opacity: 0.55;
+  mask-image: radial-gradient(ellipse at 70% 50%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 70% 50%, #000 30%, transparent 75%);
+}
+
+html[dir="rtl"] .circuit {
+  inset: -40px 30% -20px -10%;
+  transform: scaleX(-1);
+}
+
+.circuit path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circuit .traces path {
+  stroke: rgb(129 140 248 / 0.18);
+  stroke-width: 1.5;
+}
+
+.circuit .pulses path {
+  stroke: #a5b4fc;
+  stroke-width: 2.2;
+  stroke-dasharray: 40 900;
+  stroke-dashoffset: 940;
+  filter: drop-shadow(0 0 4px #818cf8);
+  animation: pulse 6s linear infinite;
+  animation-delay: var(--d);
+}
+
+.circuit .nodes circle {
+  fill: #0d101b;
+  stroke: rgb(165 180 252 / 0.6);
+  stroke-width: 1.5;
+  animation: blink 3s ease-in-out infinite;
+}
+
+.circuit .nodes circle:nth-child(2n) {
+  animation-delay: 1.5s;
+}
+
+/* ---------- Hero entrance ---------- */
+.hero-text > *,
+.portrait-wrap {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-text > :nth-child(2) { animation-delay: 0.08s; }
+.hero-text > :nth-child(3) { animation-delay: 0.16s; }
+.hero-text > :nth-child(4) { animation-delay: 0.24s; }
+.hero-text > :nth-child(5) { animation-delay: 0.32s; }
+.portrait-wrap { animation-delay: 0.2s; }
+
+/* ---------- Reveal on scroll ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+.figures figure:nth-child(2) { --delay: 90ms; }
+.figures figure:nth-child(3) { --delay: 180ms; }
+.figures figure:nth-child(4) { --delay: 270ms; }
+
+/* ---------- Monthly bars grow ---------- */
+.bar-fill {
+  height: var(--h);
+}
+
+.js .bars .bar-fill {
+  height: 0;
+  transition: height 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i) * 55ms + 150ms);
+}
+
+.js .bars.in .bar-fill {
+  height: var(--h);
+}
+
+/* ---------- Smooth hover ---------- */
+.project {
+  transition:
+    border-color 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.project:hover {
+  border-color: rgb(129 140 248 / 0.35);
+  box-shadow: 0 18px 50px -20px rgb(99 102 241 / 0.35);
+}
+
+.btn,
+.icon-link {
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+.btn:hover,
+.icon-link:hover {
+  transform: translateY(-2px);
+}
+
+figure a {
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+figure a:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.timeline li {
+  transition: background 0.3s ease;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.6; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes pulse {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes blink {
+  0%, 100% { stroke: rgb(165 180 252 / 0.35); }
+  50% { stroke: rgb(192 132 252 / 0.9); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 860px) {
+  .circuit {
+    inset: -20px -30% auto 0;
+    width: 130%;
+    height: 420px;
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.hero-text > h1 {
+  animation:
+    rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+    shimmer 9s ease-in-out 0.8s infinite;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+.hero {
+  overflow: clip;
+  overflow-clip-margin: 40px;
+}
+
+@media (max-width: 860px) {
+  .circuit,
+  html[dir="rtl"] .circuit {
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
 }

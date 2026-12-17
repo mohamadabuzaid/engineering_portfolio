@@ -36,6 +36,7 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
     />
   </head>
   <body>
+    <div class="progress" aria-hidden="true"></div>
     <header class="topbar">
       <div class="wrap topbar-inner">
         <a class="brand" href={langLinks.find((l) => l.code === lang)!.href}>Mohamed Abuzaid</a>
@@ -59,6 +60,27 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
 
     <main>
       <section class="wrap hero">
+        <svg class="circuit" viewBox="0 0 600 420" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <g class="traces">
+            <path d="M0 60 H140 V120 H260 V40 H420" />
+            <path d="M0 200 H90 V260 H230 V180 H380 V250 H600" />
+            <path d="M60 420 V330 H200 V300 H340 V360 H520 V300" />
+            <path d="M600 90 H500 V150 H420 V210 H300" />
+            <path d="M600 380 H460 V320" />
+          </g>
+          <g class="pulses">
+            <path d="M0 60 H140 V120 H260 V40 H420" style="--d:0s" />
+            <path d="M0 200 H90 V260 H230 V180 H380 V250 H600" style="--d:1.4s" />
+            <path d="M60 420 V330 H200 V300 H340 V360 H520 V300" style="--d:2.6s" />
+            <path d="M600 90 H500 V150 H420 V210 H300" style="--d:0.8s" />
+            <path d="M600 380 H460 V320" style="--d:3.2s" />
+          </g>
+          <g class="nodes">
+            <circle cx="420" cy="40" r="4" /><circle cx="260" cy="120" r="3" /><circle cx="380" cy="250" r="3" />
+            <circle cx="520" cy="300" r="4" /><circle cx="300" cy="210" r="4" /><circle cx="460" cy="320" r="3" />
+            <circle cx="230" cy="180" r="3" /><circle cx="200" cy="330" r="3" />
+          </g>
+        </svg>
         <div class="hero-text">
           <h1>{lang === "ar" ? "محمد أبوزيد" : "Mohamed Abuzaid"}</h1>
           <p class="role">{t.hero.role}</p>
@@ -75,19 +97,21 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
           </div>
           <p class="location">{t.hero.location}</p>
         </div>
-        <img
-          class="portrait"
-          src={url("images/mohamed.jpeg")}
-          alt={lang === "ar" ? "صورة محمد أبوزيد" : "Portrait of Mohamed Abuzaid"}
-          width="955"
-          height="778"
-        />
+        <div class="portrait-wrap">
+          <img
+            class="portrait"
+            src={url("images/mohamed.jpeg")}
+            alt={lang === "ar" ? "صورة محمد أبوزيد" : "Portrait of Mohamed Abuzaid"}
+            width="955"
+            height="778"
+          />
+        </div>
       </section>
 
       <section id="projects" class="wrap section">
-        <h2 class="section-title">{t.sections.projects}</h2>
+        <h2 class="section-title main"><span class="num">01</span>{t.sections.projects}</h2>
 
-        <article class="project">
+        <article class="project reveal">
           <p class="eyebrow">{t.btms.label}</p>
           <h3>{t.btms.title}</h3>
           <div class="project-body">
@@ -125,7 +149,7 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
           <div class="figures">
             {
               t.btms.figures.map((f) => (
-                <figure>
+                <figure class="reveal">
                   <a href={url(f.src)} target="_blank" rel="noopener" title={t.btms.openFull}>
                     <img src={url(f.src)} alt={f.caption} loading="lazy" />
                   </a>
@@ -137,13 +161,13 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
           <p class="tags">Python · NumPy · Matplotlib · Tkinter · MATLAB</p>
         </article>
 
-        <article class="project">
+        <article class="project reveal">
           <p class="eyebrow">{t.solar.label}</p>
           <h3>{t.solar.title}</h3>
           <div class="prose">
             <p>{t.solar.summary}</p>
           </div>
-          <dl class="stats">
+          <dl class="stats reveal">
             {
               t.solar.stats.map((st) => (
                 <div>
@@ -159,12 +183,12 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
             </ul>
             <div class="results">
               <p class="results-title">{t.solar.monthlyTitle}</p>
-              <div class="bars" role="img" aria-label={t.solar.monthlyTitle}>
+              <div class="bars reveal" role="img" aria-label={t.solar.monthlyTitle}>
                 {
                   SOLAR_MONTHLY.map((v, i) => (
                     <div class="bar" title={`${t.solar.months[i]}: ${v} MWh`}>
                       <span class="bar-value">{Math.round(v)}</span>
-                      <span class="bar-fill" style={`height:${(v / 190) * 100}%`} />
+                      <span class="bar-fill" style={`--h:${(v / 190) * 100}%;--i:${i}`} />
                       <span class="bar-label">{t.solar.months[i]}</span>
                     </div>
                   ))
@@ -176,7 +200,7 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
           <div class="figures four">
             {
               t.solar.figures.map((f) => (
-                <figure>
+                <figure class="reveal">
                   <a href={url(f.src)} target="_blank" rel="noopener" title={t.btms.openFull}>
                     <img src={url(f.src)} alt={f.caption} loading="lazy" />
                   </a>
@@ -190,7 +214,7 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
           </p>
         </article>
 
-        <article class="project">
+        <article class="project reveal">
           <p class="eyebrow">{t.appointment.label}</p>
           <h3>{t.appointment.title}</h3>
           <div class="prose">
@@ -204,11 +228,11 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
       </section>
 
       <section id="experience" class="wrap section">
-        <h2 class="section-title">{t.sections.experience}</h2>
+        <h2 class="section-title main"><span class="num">02</span>{t.sections.experience}</h2>
         <ol class="timeline">
           {
-            t.experience.map((e) => (
-              <li>
+            t.experience.map((e, i) => (
+              <li class="reveal" style={`--delay:${i * 90}ms`}>
                 <div class="when">{e.period}</div>
                 <div>
                   <p class="what">
@@ -224,8 +248,9 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
       </section>
 
       <section id="about" class="wrap section">
+        <h2 class="section-title main"><span class="num">03</span>{t.nav.about}</h2>
         <div class="grid">
-          <div>
+          <div class="reveal">
             <h2 class="section-title">{t.sections.education}</h2>
             <p class="item-title">{t.education.school}</p>
             <p class="muted">{t.education.degree}</p>
@@ -243,7 +268,7 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
               }
             </dl>
           </div>
-          <div>
+          <div class="reveal" style="--delay:120ms">
             <h2 class="section-title">{t.sections.skills}</h2>
             <dl class="pairs wide">
               {
@@ -274,9 +299,9 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
       </section>
 
       <section id="contact" class="wrap section contact">
-        <h2 class="section-title">{t.sections.contact}</h2>
-        <p class="contact-text">{t.contact.text}</p>
-        <ul class="contact-list">
+        <h2 class="section-title main"><span class="num">04</span>{t.sections.contact}</h2>
+        <p class="contact-text reveal">{t.contact.text}</p>
+        <ul class="contact-list reveal" style="--delay:120ms">
           <li>
             <span class="muted">{t.contact.email}</span>
             <a href={`mailto:${LINKS.email}`} dir="ltr">{LINKS.email}</a>
@@ -294,5 +319,55 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
     </main>
 
     <footer class="wrap footer">{t.footer}</footer>
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("js");
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // Reveal on scroll
+        const items = document.querySelectorAll(".reveal");
+        if (reduce || !("IntersectionObserver" in window)) {
+          items.forEach((el) => el.classList.add("in"));
+        } else {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((e) => {
+                if (e.isIntersecting) {
+                  e.target.classList.add("in");
+                  io.unobserve(e.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+          );
+          items.forEach((el) => io.observe(el));
+        }
+
+        // Scroll progress bar and active menu link
+        const bar = document.querySelector(".progress");
+        const links = [...document.querySelectorAll(".nav a")];
+        const sections = links.map((a) => document.querySelector(a.getAttribute("href")));
+        let ticking = false;
+        const update = () => {
+          const max = root.scrollHeight - innerHeight;
+          bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+          let current = -1;
+          sections.forEach((s, i) => {
+            if (s && s.getBoundingClientRect().top < innerHeight * 0.35) current = i;
+          });
+          links.forEach((a, i) => a.classList.toggle("active", i === current));
+          ticking = false;
+        };
+        addEventListener("scroll", () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        }, { passive: true });
+        update();
+      })();
+    </script>
   </body>
 </html>
