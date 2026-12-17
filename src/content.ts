@@ -210,7 +210,7 @@ export const content: Record<Lang, Content> = {
     skills: [
       { group: "Programming", items: "Python, C, C#, TypeScript" },
       { group: "Web", items: "Next.js, Express.js, PostgreSQL, HTML/CSS" },
-      { group: "Engineering", items: "MATLAB, PID and control design, simulation" },
+      { group: "Engineering", items: "MATLAB, AutoCAD, PV*SOL, PID and control design" },
       { group: "Tools", items: "Git, GitHub, video editing" },
     ],
     languages: [
@@ -356,7 +356,7 @@ export const content: Record<Lang, Content> = {
     skills: [
       { group: "Programlama", items: "Python, C, C#, TypeScript" },
       { group: "Web", items: "Next.js, Express.js, PostgreSQL, HTML/CSS" },
-      { group: "Mühendislik", items: "MATLAB, PID ve kontrol tasarımı, simülasyon" },
+      { group: "Mühendislik", items: "MATLAB, AutoCAD, PV*SOL, PID ve kontrol tasarımı" },
       { group: "Araçlar", items: "Git, GitHub, video düzenleme" },
     ],
     languages: [
@@ -502,7 +502,7 @@ export const content: Record<Lang, Content> = {
     skills: [
       { group: "البرمجة", items: "Python، C، C#، TypeScript" },
       { group: "الويب", items: "Next.js، Express.js، PostgreSQL، HTML/CSS" },
-      { group: "الهندسة", items: "MATLAB، تصميم متحكمات PID، المحاكاة" },
+      { group: "الهندسة", items: "MATLAB، AutoCAD، PV*SOL، تصميم متحكمات PID" },
       { group: "أدوات", items: "Git، GitHub، مونتاج الفيديو" },
     ],
     languages: [

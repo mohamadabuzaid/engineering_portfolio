@@ -1,13 +1,16 @@
 :root {
-  --bg: #fbfaf7;
-  --surface: #ffffff;
-  --ink: #1a1a17;
-  --muted: #6b6a63;
-  --line: #e6e3dc;
-  --accent: #1f5f8b;
-  --accent-soft: #e8f0f6;
-  --good: #1d6b46;
-  --good-soft: #eaf4ee;
+  color-scheme: dark;
+  --bg: #05060a;
+  --surface: #0d101b;
+  --surface-2: #0a0c15;
+  --ink: #f8fafc;
+  --muted: #94a3b8;
+  --line: #1c2132;
+  --accent: #818cf8;
+  --accent-strong: #6366f1;
+  --violet: #a855f7;
+  --gradient: linear-gradient(135deg, #818cf8 0%, #c084fc 55%, #38bdf8 100%);
+  --good: #34d399;
   --radius: 10px;
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
@@ -56,7 +59,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgb(251 250 247 / 0.9);
+  background: rgb(5 6 10 / 0.8);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -108,11 +111,35 @@ img {
 }
 
 .langs a[aria-current="true"] {
-  color: var(--ink);
-  background: var(--line);
+  color: #fff;
+  background: rgb(99 102 241 / 0.35);
 }
 
 /* Hero */
+main {
+  position: relative;
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 620px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(600px 300px at 20% 10%, rgb(99 102 241 / 0.16), transparent 70%),
+    radial-gradient(500px 280px at 85% 20%, rgb(168 85 247 / 0.12), transparent 70%),
+    linear-gradient(to right, rgb(255 255 255 / 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.03) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+main > * {
+  position: relative;
+}
+
 .hero {
   display: grid;
   grid-template-columns: 1fr 300px;
@@ -122,6 +149,11 @@ img {
 }
 
 h1 {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  width: fit-content;
   font-size: clamp(36px, 5vw, 52px);
   line-height: 1.1;
   font-weight: 600;
@@ -164,17 +196,19 @@ html[dir="rtl"] h1 {
 }
 
 .btn:hover {
-  border-color: var(--ink);
+  border-color: var(--accent);
 }
 
 .btn.primary {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: linear-gradient(135deg, var(--accent-strong), var(--violet));
+  border-color: transparent;
   color: #fff;
+  box-shadow: 0 6px 24px rgb(99 102 241 / 0.3);
 }
 
 .btn.primary:hover {
-  background: #33332e;
+  filter: brightness(1.1);
+  border-color: transparent;
 }
 
 .icon-link {
@@ -189,7 +223,8 @@ html[dir="rtl"] h1 {
 }
 
 .icon-link:hover {
-  border-color: var(--ink);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .icon-link svg {
@@ -205,6 +240,7 @@ html[dir="rtl"] h1 {
 }
 
 .portrait {
+  box-shadow: 0 0 0 1px rgb(129 140 248 / 0.35), 0 20px 60px rgb(99 102 241 / 0.25);
   width: 300px;
   height: 360px;
   object-fit: cover;
@@ -243,6 +279,7 @@ html[dir="rtl"] .section-title {
 .project {
   background: var(--surface);
   border: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset;
   border-radius: var(--radius);
   padding: 36px;
 }
@@ -286,7 +323,7 @@ html[dir="rtl"] .section-title {
 }
 
 .results {
-  background: var(--bg);
+  background: var(--surface-2);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 18px 20px;
@@ -386,7 +423,7 @@ tr.best td {
 }
 
 .stats div {
-  background: var(--bg);
+  background: var(--surface-2);
   padding: 14px 16px;
 }
 
@@ -428,7 +465,7 @@ html[dir="rtl"] .stats dd {
 
 .bar-fill {
   width: 100%;
-  background: var(--accent);
+  background: linear-gradient(180deg, #a78bfa, var(--accent-strong));
   border-radius: 3px 3px 0 0;
   opacity: 0.85;
 }
