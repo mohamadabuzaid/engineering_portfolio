@@ -49,6 +49,17 @@ export interface Content {
     figures: { src: string; caption: string }[];
     download: string;
   };
+  plc: {
+    label: string;
+    title: string;
+    summary: string[];
+    stats: { value: string; label: string }[];
+    points: string[];
+    diagramTitle: string;
+    steps: { name: string; detail: string }[];
+    safety: string;
+    figures: { src: string; caption: string }[];
+  };
   appointment: {
     label: string;
     title: string;
@@ -192,6 +203,41 @@ export const content: Record<Lang, Content> = {
         { src: solarFigures.pv03, caption: "PV-03 Single-line diagram (AutoCAD)" },
       ],
       download: "Download the drawings (PDF)",
+    },
+    plc: {
+      label: "Course project · Industrial Automation · Spring 2026",
+      title: "PLC control of a chemical dosing and packaging line",
+      summary: [
+        "A tank takes two liquids in turn, mixes and heats them, then fills boxes on a conveyor. I wrote the whole sequence in ladder logic for a Siemens S7-1200 in TIA Portal and checked every network with online monitoring.",
+        "The hard part was the safety logic: a normal Stop pauses the line and resumes from the same step, but an emergency stop or high pressure shuts everything down, flashes the alarm and siren on separate cycles, and sends the process back to the first step.",
+      ],
+      stats: [
+        { value: "12", label: "ladder networks" },
+        { value: "17", label: "I/O points" },
+        { value: "9", label: "TON timers" },
+        { value: "10", label: "PLC scenarios solved" },
+      ],
+      points: [
+        "Step logic with memory bits (M10.0–M10.3), so the PLC always knows which phase it is in",
+        "Interlock: the heater can only run while the mixer runs and cuts out instantly if the mixer stops",
+        "Conveyor runs 5 s and stops 2 s using two cascaded TON timers; a CTU counter stops the line at 12 boxes and resets when the tank is empty",
+        "Alarm lamp (1 s on / 1 s off) and siren (3 s on / 2 s off) driven by independent timer pairs",
+        "Same approach applied to nine more plants: wastewater treatment, milk pasteurisation and bottling, cement silo bagging, metal coating and steel heat treatment",
+      ],
+      diagramTitle: "Process cycle (animated)",
+      steps: [
+        { name: "Fill A", detail: "V1 open until S2 · wait 3 s" },
+        { name: "Fill B", detail: "V2 open until S1" },
+        { name: "Mix and heat", detail: "M1 on · G after 4 s · stop at T, M1 +3 s" },
+        { name: "Discharge", detail: "V3 open · M2 5 s run / 2 s stop · 12 boxes" },
+      ],
+      safety: "P = 1 or E-stop → all outputs off · alarm 1 s/1 s · siren 3 s/2 s · restart from step 1",
+      figures: [
+        { src: "images/plc/heater-interlock.png", caption: "Network 6: heater with 4 s delay and mixer interlock" },
+        { src: "images/plc/conveyor-cycle.png", caption: "Network 9: conveyor cycle, 5 s run / 2 s stop" },
+        { src: "images/plc/box-counter.png", caption: "Network 10: CTU box counter, stops at 12" },
+        { src: "images/plc/alarm-flasher.png", caption: "Network 11: alarm flasher during live monitoring" },
+      ],
     },
     appointment: {
       label: "Internship project · Entegre Yazılım",
@@ -362,6 +408,41 @@ export const content: Record<Lang, Content> = {
       ],
       download: "Çizimleri indir (PDF)",
     },
+    plc: {
+      label: "Ders projesi · Endüstriyel Otomasyon · Bahar 2026",
+      title: "Kimyasal dozajlama ve paketleme hattının PLC ile kontrolü",
+      summary: [
+        "Bir tank iki sıvıyı sırayla alıyor, karıştırıp ısıtıyor ve ardından konveyör üzerindeki kutuları dolduruyor. Tüm sırayı TIA Portal'da Siemens S7-1200 için merdiven diyagramıyla yazdım ve her network'ü online izleme ile kontrol ettim.",
+        "En zor kısım güvenlik mantığıydı: normal Stop hattı duraklatıp aynı adımdan devam ettiriyor; acil stop veya yüksek basınç ise her şeyi durduruyor, alarm ve sireni ayrı döngülerle çalıştırıyor ve prosesi ilk adıma döndürüyor.",
+      ],
+      stats: [
+        { value: "12", label: "ladder network" },
+        { value: "17", label: "G/Ç noktası" },
+        { value: "9", label: "TON zamanlayıcı" },
+        { value: "10", label: "çözülen PLC senaryosu" },
+      ],
+      points: [
+        "Hafıza bitleriyle (M10.0–M10.3) adım mantığı; PLC hangi fazda olduğunu her zaman biliyor",
+        "Kilit (interlock): ısıtıcı yalnızca mikser çalışırken çalışıyor, mikser durursa anında kapanıyor",
+        "Konveyör iki kaskad TON ile 5 s çalışıp 2 s duruyor; CTU sayıcı 12 kutuda hattı durduruyor, tank boşalınca sıfırlanıyor",
+        "Alarm lambası (1 s yanık / 1 s sönük) ve siren (3 s / 2 s) bağımsız zamanlayıcı çiftleriyle çalışıyor",
+        "Aynı yöntemi dokuz tesise daha uyguladım: atık su arıtma, süt pastörizasyonu ve şişeleme, çimento silosu torbalama, metal kaplama ve çelik ısıl işlem",
+      ],
+      diagramTitle: "Proses döngüsü (animasyonlu)",
+      steps: [
+        { name: "A sıvısı", detail: "V1 açık, S2'ye kadar · 3 s bekleme" },
+        { name: "B sıvısı", detail: "V2 açık, S1'e kadar" },
+        { name: "Karıştırma ve ısıtma", detail: "M1 çalışır · G 4 s sonra · T'de durur, M1 +3 s" },
+        { name: "Boşaltma", detail: "V3 açık · M2 5 s çalış / 2 s dur · 12 kutu" },
+      ],
+      safety: "P = 1 veya acil stop → tüm çıkışlar kapalı · alarm 1 s/1 s · siren 3 s/2 s · 1. adımdan yeniden başlar",
+      figures: [
+        { src: "images/plc/heater-interlock.png", caption: "Network 6: 4 s gecikmeli ısıtıcı ve mikser kilidi" },
+        { src: "images/plc/conveyor-cycle.png", caption: "Network 9: konveyör döngüsü, 5 s çalış / 2 s dur" },
+        { src: "images/plc/box-counter.png", caption: "Network 10: CTU kutu sayıcı, 12'de durur" },
+        { src: "images/plc/alarm-flasher.png", caption: "Network 11: online izleme sırasında alarm flaşörü" },
+      ],
+    },
     appointment: {
       label: "Staj projesi · Entegre Yazılım",
       title: "Online randevu sistemi",
@@ -530,6 +611,41 @@ export const content: Record<Lang, Content> = {
         { src: solarFigures.pv03, caption: "PV-03 المخطط أحادي الخط (AutoCAD)" },
       ],
       download: "تحميل الرسومات (PDF)",
+    },
+    plc: {
+      label: "مشروع مادة · الأتمتة الصناعية · ربيع 2026",
+      title: "التحكم بخط جرعات كيميائية وتعبئة باستخدام PLC",
+      summary: [
+        "خزان يستقبل سائلين بالترتيب، ثم يخلطهما ويسخّنهما، وبعدها يعبّئ صناديق على سير ناقل. كتبت التسلسل كاملاً بلغة السلّم (Ladder) لمتحكم Siemens S7-1200 في TIA Portal، وفحصت كل Network بالمراقبة المباشرة.",
+        "أصعب جزء كان منطق الأمان: زر الإيقاف العادي يوقف الخط مؤقتاً ويكمل من نفس الخطوة، أما الإيقاف الطارئ أو الضغط العالي فيوقف كل شيء، ويشغّل لمبة الإنذار والصفّارة بدورتين منفصلتين، ويعيد العملية للخطوة الأولى.",
+      ],
+      stats: [
+        { value: "12", label: "Network في السلّم" },
+        { value: "17", label: "نقطة إدخال/إخراج" },
+        { value: "9", label: "مؤقّت TON" },
+        { value: "10", label: "سيناريوهات PLC محلولة" },
+      ],
+      points: [
+        "منطق خطوات باستخدام بتات الذاكرة (M10.0–M10.3)، فيعرف الـ PLC دائماً في أي مرحلة هو",
+        "قفل أمان (Interlock): السخان لا يعمل إلا والخلاط يعمل، وينطفئ فوراً إذا توقف الخلاط",
+        "السير الناقل يعمل 5 ثوانٍ ويتوقف ثانيتين بمؤقّتي TON متتاليين، وعدّاد CTU يوقف الخط عند 12 صندوقاً ويُصفَّر عند فراغ الخزان",
+        "لمبة الإنذار (ثانية تشتغل / ثانية تنطفئ) والصفّارة (3 ثوانٍ / ثانيتين) بزوجين مستقلين من المؤقتات",
+        "طبّقت نفس الطريقة على تسعة مصانع أخرى: معالجة مياه الصرف، وبسترة الحليب وتعبئته، وتعبئة الأسمنت من الصوامع، وطلاء المعادن، والمعالجة الحرارية للصلب",
+      ],
+      diagramTitle: "دورة العملية (متحركة)",
+      steps: [
+        { name: "السائل A", detail: "V1 مفتوح حتى S2 · انتظار 3 ث" },
+        { name: "السائل B", detail: "V2 مفتوح حتى S1" },
+        { name: "الخلط والتسخين", detail: "M1 يعمل · G بعد 4 ث · يتوقف عند T، و M1 +3 ث" },
+        { name: "التفريغ", detail: "V3 مفتوح · M2 يعمل 5 ث / يقف 2 ث · 12 صندوقاً" },
+      ],
+      safety: "P = 1 أو إيقاف طارئ ← كل المخارج تنطفئ · إنذار 1/1 ث · صفّارة 3/2 ث · البدء من الخطوة 1",
+      figures: [
+        { src: "images/plc/heater-interlock.png", caption: "Network 6: السخان بتأخير 4 ث مع قفل الخلاط" },
+        { src: "images/plc/conveyor-cycle.png", caption: "Network 9: دورة السير الناقل، 5 ث تشغيل / 2 ث توقف" },
+        { src: "images/plc/box-counter.png", caption: "Network 10: عدّاد CTU للصناديق، يتوقف عند 12" },
+        { src: "images/plc/alarm-flasher.png", caption: "Network 11: وميض الإنذار أثناء المراقبة المباشرة" },
+      ],
     },
     appointment: {
       label: "مشروع تدريب · Entegre Yazılım",

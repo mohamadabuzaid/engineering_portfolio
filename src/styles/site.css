@@ -1917,3 +1917,367 @@ html[dir="rtl"] .to-top {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+
+/* ---------- PLC animated process ---------- */
+.plc-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.plant {
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+  overflow: visible;
+}
+
+.plant .tank {
+  fill: none;
+  stroke: #8b93b0;
+  stroke-width: 2.5;
+}
+
+.plant .pipe {
+  fill: none;
+  stroke: #343b55;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.plant .flow {
+  fill: none;
+  stroke: #a5b4fc;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 5 7;
+  opacity: 0;
+}
+
+.plant .f-a { animation: dash 0.6s linear infinite, plc-fa 16s linear infinite; }
+.plant .f-b { animation: dash 0.6s linear infinite, plc-fb 16s linear infinite; }
+.plant .f-c { animation: dash 0.6s linear infinite, plc-fc 16s linear infinite; }
+
+@keyframes dash {
+  to { stroke-dashoffset: -12; }
+}
+
+.plant .valve path {
+  fill: #1c2132;
+  stroke: #8b93b0;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.plant .v1 path { animation: plc-v1 16s linear infinite; }
+.plant .v2 path { animation: plc-v2 16s linear infinite; }
+.plant .v3 path { animation: plc-v3 16s linear infinite; }
+
+.plant .lbl {
+  font: 600 11px var(--mono);
+  fill: #c7d2fe;
+  text-anchor: middle;
+}
+
+.plant .lbl.dim {
+  fill: var(--muted);
+}
+
+.plant .sensors path {
+  stroke: #8b93b0;
+  stroke-width: 2;
+}
+
+.plant .sensors text {
+  font: 10px var(--mono);
+  fill: var(--muted);
+}
+
+.plant .liquid {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  opacity: 0.85;
+  animation: plc-level 16s linear infinite;
+}
+
+.plant .liquid-surface {
+  display: none;
+}
+
+.plant .shaft {
+  stroke: #8b93b0;
+  stroke-width: 2.5;
+}
+
+.plant .motor {
+  fill: #1c2132;
+  stroke: #8b93b0;
+  stroke-width: 1.5;
+  animation: plc-m1 16s linear infinite;
+}
+
+.plant .blades rect {
+  fill: #e0e7ff;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: plc-blades 16s linear infinite;
+}
+
+.plant .heater {
+  fill: none;
+  stroke: #4b5270;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  animation: plc-g 16s linear infinite;
+}
+
+.plant .tsens {
+  fill: #1c2132;
+  stroke: #8b93b0;
+  stroke-width: 1.5;
+  animation: plc-t 16s linear infinite;
+}
+
+.plant .belt {
+  fill: #1c2132;
+  stroke: #4b5270;
+  stroke-width: 1.5;
+}
+
+.plant .roller {
+  fill: #343b55;
+}
+
+.plant .boxes rect {
+  fill: none;
+  stroke: #c084fc;
+  stroke-width: 1.8;
+}
+
+.plant .boxes {
+  animation: plc-boxes 16s linear infinite;
+}
+
+.plc-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.plc-steps li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  opacity: 0.55;
+}
+
+.plc-steps li.s1 { animation: plc-s1 16s linear infinite; }
+.plc-steps li.s2 { animation: plc-s2 16s linear infinite; }
+.plc-steps li.s3 { animation: plc-s3 16s linear infinite; }
+.plc-steps li.s4 { animation: plc-s4 16s linear infinite; }
+
+.plc-steps strong {
+  display: block;
+  font-size: 14px;
+}
+
+.plc-steps small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.step-no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font: 600 12px var(--mono);
+  color: #fff;
+  background: rgb(99 102 241 / 0.35);
+}
+
+.plc-safety {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #fecaca;
+}
+
+.plc-safety .lamp {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: #f87171;
+  animation: lamp 2s steps(1) infinite;
+}
+
+@keyframes lamp {
+  0% { opacity: 1; box-shadow: 0 0 10px #f87171; }
+  50% { opacity: 0.2; box-shadow: none; }
+}
+
+@media (max-width: 560px) {
+  .plc-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes plc-s1 {
+  0.00%, 24.00% { opacity: 1; border-color: rgb(129 140 248 / 0.6); background: rgb(99 102 241 / 0.14); }
+  24.01%, 100% { opacity: 0.55; border-color: var(--line); background: var(--surface); }
+}
+@keyframes plc-s2 {
+  0%, 23.99% { opacity: 0.55; border-color: var(--line); background: var(--surface); }
+  24.00%, 40.00% { opacity: 1; border-color: rgb(129 140 248 / 0.6); background: rgb(99 102 241 / 0.14); }
+  40.01%, 100% { opacity: 0.55; border-color: var(--line); background: var(--surface); }
+}
+@keyframes plc-s3 {
+  0%, 39.99% { opacity: 0.55; border-color: var(--line); background: var(--surface); }
+  40.00%, 70.00% { opacity: 1; border-color: rgb(129 140 248 / 0.6); background: rgb(99 102 241 / 0.14); }
+  70.01%, 100% { opacity: 0.55; border-color: var(--line); background: var(--surface); }
+}
+@keyframes plc-s4 {
+  0%, 69.99% { opacity: 0.55; border-color: var(--line); background: var(--surface); }
+  70.00%, 99.00% { opacity: 1; border-color: rgb(129 140 248 / 0.6); background: rgb(99 102 241 / 0.14); }
+  99.01%, 100% { opacity: 0.55; border-color: var(--line); background: var(--surface); }
+}
+@keyframes plc-fa {
+  0%, 0.99% { opacity: 0; }
+  1.00%, 18.00% { opacity: 0.9; }
+  18.01%, 100% { opacity: 0; }
+}
+@keyframes plc-fb {
+  0%, 23.99% { opacity: 0; }
+  24.00%, 40.00% { opacity: 0.9; }
+  40.01%, 100% { opacity: 0; }
+}
+@keyframes plc-fc {
+  0%, 69.99% { opacity: 0; }
+  70.00%, 97.00% { opacity: 0.9; }
+  97.01%, 100% { opacity: 0; }
+}
+@keyframes plc-v1 {
+  0.00%, 18.00% { fill: #818cf8; }
+  18.01%, 100% { fill: #1c2132; }
+}
+@keyframes plc-v2 {
+  0%, 23.99% { fill: #1c2132; }
+  24.00%, 40.00% { fill: #818cf8; }
+  40.01%, 100% { fill: #1c2132; }
+}
+@keyframes plc-v3 {
+  0%, 69.99% { fill: #1c2132; }
+  70.00%, 97.00% { fill: #818cf8; }
+  97.01%, 100% { fill: #1c2132; }
+}
+@keyframes plc-m1 {
+  0%, 39.99% { fill: #1c2132; }
+  40.00%, 70.00% { fill: #6366f1; }
+  70.01%, 100% { fill: #1c2132; }
+}
+@keyframes plc-t {
+  0%, 62.99% { fill: #1c2132; }
+  63.00%, 70.00% { fill: #fbbf24; }
+  70.01%, 100% { fill: #1c2132; }
+}
+@keyframes plc-g {
+  0%, 45.99% { stroke: #4b5270; filter: none; }
+  46%, 63% { stroke: #fb923c; filter: drop-shadow(0 0 4px #fb923c); }
+  63.01%, 100% { stroke: #4b5270; filter: none; }
+}
+@keyframes plc-level {
+  0% { transform: scaleY(0); }
+  18%, 24% { transform: scaleY(0.5); }
+  40%, 70% { transform: scaleY(0.88); }
+  97% { transform: scaleY(0.15); }
+  99.99% { transform: scaleY(0); }
+  100% { transform: scaleY(0); }
+}
+@keyframes plc-boxes {
+  0%, 72% { transform: translateX(0); opacity: 1; }
+  80%, 84% { transform: translateX(40px); }
+  92%, 95% { transform: translateX(80px); opacity: 1; }
+  98% { transform: translateX(80px); opacity: 0; }
+  99%, 100% { transform: translateX(0); opacity: 0; }
+}
+@keyframes plc-blades {
+  0%, 39.9% { transform: scaleX(1); }
+  40.0% { transform: scaleX(1.00); }
+  40.5% { transform: scaleX(0.34); }
+  41.0% { transform: scaleX(-0.77); }
+  41.5% { transform: scaleX(-0.87); }
+  42.0% { transform: scaleX(0.17); }
+  42.5% { transform: scaleX(0.98); }
+  43.0% { transform: scaleX(0.50); }
+  43.5% { transform: scaleX(-0.64); }
+  44.0% { transform: scaleX(-0.94); }
+  44.5% { transform: scaleX(-0.00); }
+  45.0% { transform: scaleX(0.94); }
+  45.5% { transform: scaleX(0.64); }
+  46.0% { transform: scaleX(-0.50); }
+  46.5% { transform: scaleX(-0.98); }
+  47.0% { transform: scaleX(-0.17); }
+  47.5% { transform: scaleX(0.87); }
+  48.0% { transform: scaleX(0.77); }
+  48.5% { transform: scaleX(-0.34); }
+  49.0% { transform: scaleX(-1.00); }
+  49.5% { transform: scaleX(-0.34); }
+  50.0% { transform: scaleX(0.77); }
+  50.5% { transform: scaleX(0.87); }
+  51.0% { transform: scaleX(-0.17); }
+  51.5% { transform: scaleX(-0.98); }
+  52.0% { transform: scaleX(-0.50); }
+  52.5% { transform: scaleX(0.64); }
+  53.0% { transform: scaleX(0.94); }
+  53.5% { transform: scaleX(-0.00); }
+  54.0% { transform: scaleX(-0.94); }
+  54.5% { transform: scaleX(-0.64); }
+  55.0% { transform: scaleX(0.50); }
+  55.5% { transform: scaleX(0.98); }
+  56.0% { transform: scaleX(0.17); }
+  56.5% { transform: scaleX(-0.87); }
+  57.0% { transform: scaleX(-0.77); }
+  57.5% { transform: scaleX(0.34); }
+  58.0% { transform: scaleX(1.00); }
+  58.5% { transform: scaleX(0.34); }
+  59.0% { transform: scaleX(-0.77); }
+  59.5% { transform: scaleX(-0.87); }
+  60.0% { transform: scaleX(0.17); }
+  60.5% { transform: scaleX(0.98); }
+  61.0% { transform: scaleX(0.50); }
+  61.5% { transform: scaleX(-0.64); }
+  62.0% { transform: scaleX(-0.94); }
+  62.5% { transform: scaleX(-0.00); }
+  63.0% { transform: scaleX(0.94); }
+  63.5% { transform: scaleX(0.64); }
+  64.0% { transform: scaleX(-0.50); }
+  64.5% { transform: scaleX(-0.98); }
+  65.0% { transform: scaleX(-0.17); }
+  65.5% { transform: scaleX(0.87); }
+  66.0% { transform: scaleX(0.77); }
+  66.5% { transform: scaleX(-0.34); }
+  67.0% { transform: scaleX(-1.00); }
+  67.5% { transform: scaleX(-0.34); }
+  68.0% { transform: scaleX(0.77); }
+  68.5% { transform: scaleX(0.87); }
+  69.0% { transform: scaleX(-0.17); }
+  69.5% { transform: scaleX(-0.98); }
+  70.0% { transform: scaleX(-0.50); }
+  70.5%, 100% { transform: scaleX(1); }
+}
