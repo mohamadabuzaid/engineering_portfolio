@@ -41,10 +41,11 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
       <div class="wrap topbar-inner">
         <a class="brand" href={langLinks.find((l) => l.code === lang)!.href}>Mohamed Abuzaid</a>
         <nav class="nav" aria-label="Sections">
-          <a href="#projects">{t.nav.projects}</a>
-          <a href="#experience">{t.nav.experience}</a>
           <a href="#about">{t.nav.about}</a>
+          <a href="#experience">{t.nav.experience}</a>
+          <a href="#projects">{t.nav.projects}</a>
           <a href="#contact">{t.nav.contact}</a>
+          <span class="nav-ind" aria-hidden="true"></span>
         </nav>
         <div class="langs" aria-label="Language">
           {
@@ -108,8 +109,79 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
         </div>
       </section>
 
+      <section id="about" class="wrap section">
+        <h2 class="section-title main"><span class="num">01</span>{t.nav.about}</h2>
+        <div class="grid">
+          <div class="reveal">
+            <h2 class="section-title">{t.sections.education}</h2>
+            <p class="item-title">{t.education.school}</p>
+            <p class="muted">{t.education.degree}</p>
+            <p class="muted mono">{t.education.period}</p>
+
+            <h2 class="section-title spaced">{t.sections.languages}</h2>
+            <dl class="pairs">
+              {
+                t.languages.map((l) => (
+                  <>
+                    <dt>{l.name}</dt>
+                    <dd>{l.level}</dd>
+                  </>
+                ))
+              }
+            </dl>
+          </div>
+          <div class="reveal" style="--delay:120ms">
+            <h2 class="section-title">{t.sections.skills}</h2>
+            <dl class="pairs wide">
+              {
+                t.skills.map((s) => (
+                  <>
+                    <dt>{s.group}</dt>
+                    <dd>{s.items}</dd>
+                  </>
+                ))
+              }
+            </dl>
+
+            <h2 class="section-title spaced">{t.sections.certificates}</h2>
+            <ul class="certs">
+              {
+                t.certificates.map((c) => (
+                  <li>
+                    <span class="item-title">{c.name}</span>
+                    <span class="muted">
+                      {c.issuer} · {c.date}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="wrap section">
+        <h2 class="section-title main"><span class="num">02</span>{t.sections.experience}</h2>
+        <ol class="timeline">
+          {
+            t.experience.map((e, i) => (
+              <li class="reveal" style={`--delay:${i * 90}ms`}>
+                <div class="when">{e.period}</div>
+                <div>
+                  <p class="what">
+                    <strong>{e.role}</strong>
+                    <span class="org">{e.org}</span>
+                  </p>
+                  <p class="desc">{e.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
       <section id="projects" class="wrap section">
-        <h2 class="section-title main"><span class="num">01</span>{t.sections.projects}</h2>
+        <h2 class="section-title main"><span class="num">03</span>{t.sections.projects}</h2>
 
         <article class="project reveal">
           <p class="eyebrow">{t.btms.label}</p>
@@ -225,77 +297,6 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
           </ul>
           <p class="tags">TypeScript · Next.js · Express.js · PostgreSQL · Stripe · JWT</p>
         </article>
-      </section>
-
-      <section id="experience" class="wrap section">
-        <h2 class="section-title main"><span class="num">02</span>{t.sections.experience}</h2>
-        <ol class="timeline">
-          {
-            t.experience.map((e, i) => (
-              <li class="reveal" style={`--delay:${i * 90}ms`}>
-                <div class="when">{e.period}</div>
-                <div>
-                  <p class="what">
-                    <strong>{e.role}</strong>
-                    <span class="org">{e.org}</span>
-                  </p>
-                  <p class="desc">{e.text}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ol>
-      </section>
-
-      <section id="about" class="wrap section">
-        <h2 class="section-title main"><span class="num">03</span>{t.nav.about}</h2>
-        <div class="grid">
-          <div class="reveal">
-            <h2 class="section-title">{t.sections.education}</h2>
-            <p class="item-title">{t.education.school}</p>
-            <p class="muted">{t.education.degree}</p>
-            <p class="muted mono">{t.education.period}</p>
-
-            <h2 class="section-title spaced">{t.sections.languages}</h2>
-            <dl class="pairs">
-              {
-                t.languages.map((l) => (
-                  <>
-                    <dt>{l.name}</dt>
-                    <dd>{l.level}</dd>
-                  </>
-                ))
-              }
-            </dl>
-          </div>
-          <div class="reveal" style="--delay:120ms">
-            <h2 class="section-title">{t.sections.skills}</h2>
-            <dl class="pairs wide">
-              {
-                t.skills.map((s) => (
-                  <>
-                    <dt>{s.group}</dt>
-                    <dd>{s.items}</dd>
-                  </>
-                ))
-              }
-            </dl>
-
-            <h2 class="section-title spaced">{t.sections.certificates}</h2>
-            <ul class="certs">
-              {
-                t.certificates.map((c) => (
-                  <li>
-                    <span class="item-title">{c.name}</span>
-                    <span class="muted">
-                      {c.issuer} · {c.date}
-                    </span>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-        </div>
       </section>
 
       <section id="contact" class="wrap section contact">
@@ -424,6 +425,37 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
         const bar = document.querySelector(".progress");
         const links = [...document.querySelectorAll(".nav a")];
         const sections = links.map((a) => document.querySelector(a.getAttribute("href")));
+        const ind = document.querySelector(".nav-ind");
+        let lockUntil = 0;
+        const moveInd = (a, force) => {
+          if (!ind) return;
+          if (!force && performance.now() < lockUntil) return;
+          if (!a) { ind.style.opacity = "0"; return; }
+          ind.style.opacity = "1";
+          ind.style.width = `${a.offsetWidth}px`;
+          ind.style.transform = `translateX(${a.offsetLeft}px)`;
+        };
+
+        // Animated jump between sections
+        links.forEach((a, i) => {
+          a.addEventListener("click", (ev) => {
+            const target = sections[i];
+            if (!target) return;
+            ev.preventDefault();
+            links.forEach((l) => l.classList.toggle("active", l === a));
+            moveInd(a, true);
+            lockUntil = performance.now() + 900;
+            const top = target.getBoundingClientRect().top + scrollY - 72;
+            window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+            history.replaceState(null, "", a.getAttribute("href"));
+            target.classList.remove("arrive");
+            void target.offsetWidth;
+            target.classList.add("arrive");
+            target.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+          });
+        });
+        addEventListener("resize", () => moveInd(links.find((l) => l.classList.contains("active")), true));
+
         let ticking = false;
         const update = () => {
           const max = root.scrollHeight - innerHeight;
@@ -433,6 +465,7 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
             if (s && s.getBoundingClientRect().top < innerHeight * 0.35) current = i;
           });
           links.forEach((a, i) => a.classList.toggle("active", i === current));
+          moveInd(links[current]);
           ticking = false;
         };
         addEventListener("scroll", () => {

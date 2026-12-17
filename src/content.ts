@@ -210,7 +210,7 @@ export const content: Record<Lang, Content> = {
         role: "Software Engineering Intern",
         org: "Entegre Yazılım",
         period: "Internship",
-        text: "Built the online appointment system described above, working on both the frontend and the backend.",
+        text: "Built the online appointment system described in the projects below, working on both the frontend and the backend.",
       },
       {
         role: "General Secretary",
@@ -379,7 +379,7 @@ export const content: Record<Lang, Content> = {
         role: "Yazılım Stajyeri",
         org: "Entegre Yazılım",
         period: "Staj",
-        text: "Yukarıdaki online randevu sistemini geliştirdim; hem ön yüz hem arka uç tarafında çalıştım.",
+        text: "Aşağıdaki projelerde yer alan online randevu sistemini geliştirdim; hem ön yüz hem arka uç tarafında çalıştım.",
       },
       {
         role: "Genel Sekreter",
@@ -548,7 +548,7 @@ export const content: Record<Lang, Content> = {
         role: "متدرب هندسة برمجيات",
         org: "Entegre Yazılım",
         period: "تدريب",
-        text: "بنيت نظام حجز المواعيد المذكور أعلاه، وعملت على الواجهة والخادم معاً.",
+        text: "بنيت نظام حجز المواعيد المذكور في المشاريع أدناه، وعملت على الواجهة والخادم معاً.",
       },
       {
         role: "الأمين العام",
