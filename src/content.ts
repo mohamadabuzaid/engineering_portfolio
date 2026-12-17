@@ -60,7 +60,35 @@ export interface Content {
   certificates: { name: string; issuer: string; date: string }[];
   skills: { group: string; items: string }[];
   languages: { name: string; level: string }[];
-  contact: { text: string; email: string; linkedin: string; github: string };
+  contact: {
+    text: string;
+    email: string;
+    linkedin: string;
+    github: string;
+    status: string;
+    formLabel: string;
+    formTitle: string;
+    name: string;
+    namePh: string;
+    yourEmail: string;
+    emailPh: string;
+    subject: string;
+    subjectPh: string;
+    message: string;
+    messagePh: string;
+    send: string;
+    sendNote: string;
+    sent: string;
+    channelsLabel: string;
+    channelsTitle: string;
+    linkedinSub: string;
+    location: string;
+    locationSub: string;
+    cv: string;
+    cvSub: string;
+    copy: string;
+    copied: string;
+  };
   footer: string;
 }
 
@@ -223,6 +251,29 @@ export const content: Record<Lang, Content> = {
       email: "Email",
       linkedin: "LinkedIn",
       github: "GitHub",
+      status: "Available for a spring 2027 internship",
+      formLabel: "Message",
+      formTitle: "Send me a message",
+      name: "Name",
+      namePh: "Your name",
+      yourEmail: "Email",
+      emailPh: "you@company.com",
+      subject: "Subject",
+      subjectPh: "Internship opportunity",
+      message: "Message",
+      messagePh: "Hello Mohamed, I'd like to talk about…",
+      send: "Send message",
+      sendNote: "Opens your email app with the message ready to send.",
+      sent: "Your email app should open now. If it doesn't, write to me directly at the address on the right.",
+      channelsLabel: "Channels",
+      channelsTitle: "Find me here",
+      linkedinSub: "Connect professionally",
+      location: "Location",
+      locationSub: "Konya, Türkiye · GMT+3",
+      cv: "CV",
+      cvSub: "Download PDF · 1 page",
+      copy: "Copy",
+      copied: "Copied",
     },
     footer: "Mohamed Abuzaid · Konya, 2026",
   },
@@ -369,6 +420,29 @@ export const content: Record<Lang, Content> = {
       email: "E-posta",
       linkedin: "LinkedIn",
       github: "GitHub",
+      status: "2027 bahar dönemi stajı için uygunum",
+      formLabel: "Mesaj",
+      formTitle: "Bana mesaj gönderin",
+      name: "Ad Soyad",
+      namePh: "Adınız",
+      yourEmail: "E-posta",
+      emailPh: "siz@sirket.com",
+      subject: "Konu",
+      subjectPh: "Staj fırsatı",
+      message: "Mesaj",
+      messagePh: "Merhaba Mohamed, … hakkında konuşmak istiyorum",
+      send: "Mesajı gönder",
+      sendNote: "E-posta uygulamanız mesaj hazır şekilde açılır.",
+      sent: "E-posta uygulamanız şimdi açılmalı. Açılmazsa sağdaki adrese doğrudan yazabilirsiniz.",
+      channelsLabel: "Kanallar",
+      channelsTitle: "Bana buradan ulaşın",
+      linkedinSub: "Profesyonel bağlantı",
+      location: "Konum",
+      locationSub: "Konya, Türkiye · GMT+3",
+      cv: "CV",
+      cvSub: "PDF indir · 1 sayfa",
+      copy: "Kopyala",
+      copied: "Kopyalandı",
     },
     footer: "Mohamed Abuzaid · Konya, 2026",
   },
@@ -515,6 +589,29 @@ export const content: Record<Lang, Content> = {
       email: "البريد",
       linkedin: "LinkedIn",
       github: "GitHub",
+      status: "متاح لتدريب الفصل الربيعي 2027",
+      formLabel: "رسالة",
+      formTitle: "أرسل لي رسالة",
+      name: "الاسم",
+      namePh: "اسمك",
+      yourEmail: "البريد الإلكتروني",
+      emailPh: "you@company.com",
+      subject: "الموضوع",
+      subjectPh: "فرصة تدريب",
+      message: "الرسالة",
+      messagePh: "مرحباً محمد، أود التحدث معك عن…",
+      send: "إرسال الرسالة",
+      sendNote: "يفتح تطبيق البريد عندك والرسالة جاهزة للإرسال.",
+      sent: "سيفتح تطبيق البريد الآن. إن لم يفتح، راسلني مباشرة على العنوان المجاور.",
+      channelsLabel: "قنوات التواصل",
+      channelsTitle: "تجدني هنا",
+      linkedinSub: "تواصل مهني",
+      location: "الموقع",
+      locationSub: "قونيا، تركيا · GMT+3",
+      cv: "السيرة الذاتية",
+      cvSub: "تحميل PDF · صفحة واحدة",
+      copy: "نسخ",
+      copied: "تم النسخ",
     },
     footer: "محمد أبوزيد · قونيا، 2026",
   },
