@@ -13,13 +13,13 @@
 
 .plant .tank {
   fill: none;
-  stroke: #d1e4fa;
+  stroke: var(--frost);
   stroke-width: 2.5;
 }
 
 .plant .pipe {
   fill: none;
-  stroke: #2f343e;
+  stroke: var(--steel);
   stroke-width: 6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -43,8 +43,8 @@
 }
 
 .plant .valve path {
-  fill: #05060f;
-  stroke: #d1e4fa;
+  fill: var(--canvas);
+  stroke: var(--frost);
   stroke-width: 1.4;
   stroke-linejoin: round;
 }
@@ -55,7 +55,7 @@
 
 .plant .lbl {
   font: 600 11px var(--mono);
-  fill: #d1e4fa;
+  fill: var(--frost);
   text-anchor: middle;
 }
 
@@ -64,7 +64,7 @@
 }
 
 .plant .sensors path {
-  stroke: #d1e4fa;
+  stroke: var(--frost);
   stroke-width: 2;
 }
 
@@ -85,19 +85,19 @@
 }
 
 .plant .shaft {
-  stroke: #d1e4fa;
+  stroke: var(--frost);
   stroke-width: 2.5;
 }
 
 .plant .motor {
-  fill: #05060f;
-  stroke: #d1e4fa;
+  fill: var(--canvas);
+  stroke: var(--frost);
   stroke-width: 1.5;
   animation: plc-m1 16s linear infinite;
 }
 
 .plant .blades rect {
-  fill: #b6d9fc;
+  fill: var(--blueprint);
   transform-box: fill-box;
   transform-origin: 50% 50%;
   animation: plc-blades 16s linear infinite;
@@ -105,32 +105,32 @@
 
 .plant .heater {
   fill: none;
-  stroke: #3f4959;
+  stroke: var(--plc-mid);
   stroke-width: 2.5;
   stroke-linejoin: round;
   animation: plc-g 16s linear infinite;
 }
 
 .plant .tsens {
-  fill: #05060f;
-  stroke: #d1e4fa;
+  fill: var(--canvas);
+  stroke: var(--frost);
   stroke-width: 1.5;
   animation: plc-t 16s linear infinite;
 }
 
 .plant .belt {
-  fill: #05060f;
-  stroke: #3f4959;
+  fill: var(--canvas);
+  stroke: var(--plc-mid);
   stroke-width: 1.5;
 }
 
 .plant .roller {
-  fill: #2f343e;
+  fill: var(--steel);
 }
 
 .plant .boxes rect {
   fill: none;
-  stroke: #b6d9fc;
+  stroke: var(--blueprint);
   stroke-width: 1.8;
 }
 
@@ -194,7 +194,7 @@
   margin: 0;
   font-size: 12.5px;
   line-height: 1.45;
-  color: #fecaca;
+  color: var(--alarm);
 }
 
 .plc-safety .lamp {
@@ -254,32 +254,32 @@
 }
 @keyframes plc-v1 {
   0.00%, 18.00% { fill: #8b6bff; }
-  18.01%, 100% { fill: #05060f; }
+  18.01%, 100% { fill: var(--canvas); }
 }
 @keyframes plc-v2 {
-  0%, 23.99% { fill: #05060f; }
+  0%, 23.99% { fill: var(--canvas); }
   24.00%, 40.00% { fill: #8b6bff; }
-  40.01%, 100% { fill: #05060f; }
+  40.01%, 100% { fill: var(--canvas); }
 }
 @keyframes plc-v3 {
-  0%, 69.99% { fill: #05060f; }
+  0%, 69.99% { fill: var(--canvas); }
   70.00%, 97.00% { fill: #8b6bff; }
-  97.01%, 100% { fill: #05060f; }
+  97.01%, 100% { fill: var(--canvas); }
 }
 @keyframes plc-m1 {
-  0%, 39.99% { fill: #05060f; }
+  0%, 39.99% { fill: var(--canvas); }
   40.00%, 70.00% { fill: #8b6bff; }
-  70.01%, 100% { fill: #05060f; }
+  70.01%, 100% { fill: var(--canvas); }
 }
 @keyframes plc-t {
-  0%, 62.99% { fill: #05060f; }
+  0%, 62.99% { fill: var(--canvas); }
   63.00%, 70.00% { fill: #fbbf24; }
-  70.01%, 100% { fill: #05060f; }
+  70.01%, 100% { fill: var(--canvas); }
 }
 @keyframes plc-g {
-  0%, 45.99% { stroke: #3f4959; filter: none; }
+  0%, 45.99% { stroke: var(--plc-mid); filter: none; }
   46%, 63% { stroke: #fb923c; filter: drop-shadow(0 0 4px #fb923c); }
-  63.01%, 100% { stroke: #3f4959; filter: none; }
+  63.01%, 100% { stroke: var(--plc-mid); filter: none; }
 }
 @keyframes plc-level {
   0% { transform: scaleY(0); }

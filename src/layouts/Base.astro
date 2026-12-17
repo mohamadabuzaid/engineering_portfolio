@@ -16,6 +16,7 @@ interface Props {
 
 const { lang, path, page, title, description } = Astro.props;
 const t = content[lang];
+const themeLabel = { en: "Switch light / dark", fr: "Mode clair / sombre", tr: "Açık / koyu tema", ar: "الوضع الفاتح / الداكن" }[lang] ?? "Switch light / dark";
 const abs = (h: string) => new URL(h, Astro.site).href;
 const pageTitle = title ? `${title} · Mohamed Abuzaid` : t.meta.title;
 const desc = description ?? t.meta.description;
@@ -56,6 +57,15 @@ const person = {
     <meta name="description" content={desc} />
     <meta name="author" content="Mohamed Abuzaid" />
     <meta name="theme-color" content="#05060f" />
+    <script is:inline>
+      (() => {
+        let t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = t;
+        document.querySelector('meta[name="theme-color"]').content = t === "light" ? "#f3f6fb" : "#05060f";
+      })();
+    </script>
     <link rel="canonical" href={pageUrl} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l.code} href={abs(href(l.code, path))} />)}
     <link rel="alternate" hreflang="x-default" href={abs(href("en", path))} />
@@ -90,8 +100,8 @@ const person = {
       <div class="wrap topbar-inner">
         <a class="logo" href={href(lang)} aria-label={t.ui.home}>
           <svg viewBox="0 0 32 32" aria-hidden="true">
-            <rect x="0.5" y="0.5" width="31" height="31" rx="15.5" fill="rgba(186,214,247,0.06)" stroke="rgba(186,215,247,0.24)" />
-            <path d="M10 21V11l6 7 6-7v10" fill="none" stroke="#d1e4fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="0.5" y="0.5" width="31" height="31" rx="15.5" style="fill: var(--wash); stroke: var(--edge-strong)" />
+            <path d="M10 21V11l6 7 6-7v10" fill="none" style="stroke: var(--frost)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <span>{name}</span>
         </a>
@@ -116,6 +126,10 @@ const person = {
               ))
             }
           </div>
+          <button class="theme-btn" type="button" aria-label={themeLabel} title={themeLabel}>
+            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2Z" /></svg>
+          </button>
           <a class="btn-soft" href={asset("cv/Mohamed_Abuzaid_CV.pdf")} download>{t.hero.cv}</a>
           <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label={t.ui.menu}>
             <span></span><span></span>
@@ -195,6 +209,16 @@ const person = {
       (() => {
         const root = document.documentElement;
         root.classList.add("js");
+
+        // Light / dark switch, remembered between visits
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        document.querySelector(".theme-btn")?.addEventListener("click", () => {
+          const next = root.dataset.theme === "light" ? "dark" : "light";
+          root.dataset.theme = next;
+          themeMeta.content = next === "light" ? "#f3f6fb" : "#05060f";
+          try { localStorage.setItem("theme", next); } catch (e) {}
+          window.dispatchEvent(new CustomEvent("themechange", { detail: next }));
+        });
         const lang = root.lang || "en";
 
         // Split big headings into lines that slide up

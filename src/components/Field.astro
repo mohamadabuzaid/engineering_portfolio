@@ -16,7 +16,9 @@ const { colors = ["#d8ecf8", "#b6d9fc", "#98c0ef", "#c7d3ea", "#8b6bff", "#fffff
     const cv = document.querySelector(".particles");
     if (!cv) return;
     const ctx = cv.getContext("2d");
-    const COLORS = cv.dataset.colors.split(",");
+    const DARK = cv.dataset.colors.split(",");
+    const LIGHT = ["#1b2a4a", "#3d5bd9", "#5a78d0", "#3a4558", "#663af3", "#0c1324"];
+    const pal = () => (document.documentElement.dataset.theme === "light" ? LIGHT : DARK);
     let W = 0, H = 0, dpr = 1, parts = [], running = true;
     const mouse = { x: -9999, y: -9999, px: 0, py: 0, tx: 0, ty: 0 };
     const rnd = (a, b) => a + Math.random() * (b - a);
@@ -42,7 +44,7 @@ const { colors = ["#d8ecf8", "#b6d9fc", "#98c0ef", "#c7d3ea", "#8b6bff", "#fffff
           s: rnd(1.8, 4.6),
           rot: rnd(0, Math.PI * 2),
           vr: rnd(-0.02, 0.02),
-          c: COLORS[(Math.random() * COLORS.length) | 0],
+          c: (Math.random() * 6) | 0,
           a: ambient ? rnd(0.12, 0.35) : rnd(0.5, 1),
           ox: 0,
           oy: 0,
@@ -72,6 +74,7 @@ const { colors = ["#d8ecf8", "#b6d9fc", "#98c0ef", "#c7d3ea", "#8b6bff", "#fffff
       t += 1 / 60;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
+      const PAL = pal();
       mouse.px += (mouse.tx - mouse.px) * 0.05;
       mouse.py += (mouse.ty - mouse.py) * 0.05;
       const scale = Math.min(W, H * 1.25) * 0.47 * (1 + 0.025 * Math.sin(t * 0.7));
@@ -107,7 +110,7 @@ const { colors = ["#d8ecf8", "#b6d9fc", "#98c0ef", "#c7d3ea", "#8b6bff", "#fffff
         sx += p.ox; sy += p.oy;
         p.rot += p.vr;
         ctx.globalAlpha = p.a;
-        ctx.strokeStyle = p.c;
+        ctx.strokeStyle = PAL[p.c % PAL.length];
         ctx.beginPath();
         tri(sx, sy, p.s * (0.7 + p.z * 0.5), p.rot);
         ctx.stroke();
