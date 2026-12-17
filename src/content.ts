@@ -121,7 +121,7 @@ export const content: Record<Lang, Content> = {
     hero: {
       role: "Electrical & Electronics Engineering student, Selçuk University",
       intro:
-        "I'm a third-year student in Konya. Most of my work sits where engineering maths turns into working code: control systems, simulation, and web applications. I write mainly in Python, C and C#, and I built a full-stack booking system with Next.js and Express.js during my internship at Entegre Yazılım.",
+        "I'm a final-year student in Konya. Most of my work sits where engineering maths turns into working code: control systems, simulation, and web applications. I write mainly in Python, C and C#, and I built a full-stack booking system with Next.js and Express.js during my internship at Entegre Yazılım.",
       cv: "Download CV",
       email: "Email me",
       location: "Konya, Türkiye",
@@ -227,7 +227,7 @@ export const content: Record<Lang, Content> = {
     ],
     education: {
       school: "Selçuk University",
-      degree: "B.Sc. Electrical and Electronics Engineering · 3rd year",
+      degree: "B.Sc. Electrical and Electronics Engineering · final year",
       period: "2022 – present",
     },
     certificates: [
@@ -290,7 +290,7 @@ export const content: Record<Lang, Content> = {
     hero: {
       role: "Elektrik-Elektronik Mühendisliği öğrencisi, Selçuk Üniversitesi",
       intro:
-        "Konya'da 3. sınıf öğrencisiyim. En çok mühendislik matematiğinin çalışan koda dönüştüğü işleri seviyorum: kontrol sistemleri, simülasyon ve web uygulamaları. Çoğunlukla Python, C ve C# ile yazıyorum. Entegre Yazılım'daki stajımda Next.js ve Express.js ile full-stack bir randevu sistemi geliştirdim.",
+        "Konya'da son sınıf öğrencisiyim. En çok mühendislik matematiğinin çalışan koda dönüştüğü işleri seviyorum: kontrol sistemleri, simülasyon ve web uygulamaları. Çoğunlukla Python, C ve C# ile yazıyorum. Entegre Yazılım'daki stajımda Next.js ve Express.js ile full-stack bir randevu sistemi geliştirdim.",
       cv: "CV'yi indir",
       email: "E-posta gönder",
       location: "Konya, Türkiye",
@@ -396,7 +396,7 @@ export const content: Record<Lang, Content> = {
     ],
     education: {
       school: "Selçuk Üniversitesi",
-      degree: "Elektrik-Elektronik Mühendisliği (Lisans) · 3. sınıf",
+      degree: "Elektrik-Elektronik Mühendisliği (Lisans) · son sınıf",
       period: "2022 – devam ediyor",
     },
     certificates: [
@@ -459,7 +459,7 @@ export const content: Record<Lang, Content> = {
     hero: {
       role: "طالب هندسة كهربائية وإلكترونية، جامعة سلجوق",
       intro:
-        "أدرس في السنة الثالثة في قونيا. أكثر ما يشدّني هو اللحظة التي تتحول فيها معادلات الهندسة إلى كود يعمل: أنظمة التحكم، والمحاكاة، وتطبيقات الويب. أكتب غالباً بـ Python وC وC#، وخلال تدريبي في Entegre Yazılım بنيت نظام حجوزات متكامل باستخدام Next.js وExpress.js.",
+        "أدرس في السنة الأخيرة في قونيا. أكثر ما يشدّني هو اللحظة التي تتحول فيها معادلات الهندسة إلى كود يعمل: أنظمة التحكم، والمحاكاة، وتطبيقات الويب. أكتب غالباً بـ Python وC وC#، وخلال تدريبي في Entegre Yazılım بنيت نظام حجوزات متكامل باستخدام Next.js وExpress.js.",
       cv: "تحميل السيرة الذاتية",
       email: "راسلني",
       location: "قونيا، تركيا",
@@ -565,7 +565,7 @@ export const content: Record<Lang, Content> = {
     ],
     education: {
       school: "جامعة سلجوق",
-      degree: "بكالوريوس الهندسة الكهربائية والإلكترونية · السنة الثالثة",
+      degree: "بكالوريوس الهندسة الكهربائية والإلكترونية · السنة الأخيرة",
       period: "2022 – الآن",
     },
     certificates: [
