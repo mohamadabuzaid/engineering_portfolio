@@ -84,7 +84,7 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
         </svg>
         <div class="hero-text">
           <h1>{lang === "ar" ? "محمد أبوزيد" : "Mohamed Abuzaid"}</h1>
-          <p class="role">{t.hero.role}</p>
+          <p class="role" aria-label={t.hero.role}><span class="type" data-text={t.hero.role}>{t.hero.role}</span><span class="caret" aria-hidden="true"></span></p>
           <p class="intro">{t.hero.intro}</p>
           <div class="actions">
             <a class="btn primary" href={url("cv/Mohamed_Abuzaid_CV.pdf")} download>{t.hero.cv}</a>
@@ -107,6 +107,7 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
             height="778"
           />
         </div>
+        <a class="scroll-cue" href="#about" aria-hidden="true" tabindex="-1"><span></span></a>
       </section>
 
       <section id="about" class="wrap section">
@@ -162,7 +163,7 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
 
       <section id="experience" class="wrap section">
         <h2 class="section-title main"><span class="num">02</span>{t.sections.experience}</h2>
-        <ol class="timeline">
+        <ol class="timeline watch">
           {
             t.experience.map((e, i) => (
               <li class="reveal" style={`--delay:${i * 90}ms`}>
@@ -244,7 +245,7 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
               t.solar.stats.map((st) => (
                 <div>
                   <dt>{st.label}</dt>
-                  <dd>{st.value}</dd>
+                  <dd class="count" data-value={st.value}>{st.value}</dd>
                 </div>
               ))
             }
@@ -394,16 +395,76 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
       </section>
     </main>
 
+    <button class="to-top" type="button" aria-label={{ en: "Back to top", tr: "Başa dön", ar: "العودة للأعلى" }[lang]}>
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="track" cx="24" cy="24" r="21" />
+        <circle class="ring" cx="24" cy="24" r="21" pathLength="100" />
+        <path class="arrow-up" d="M24 31V17m-6 6 6-6 6 6" />
+      </svg>
+    </button>
+
     <footer class="wrap footer">{t.footer}</footer>
 
     <script is:inline>
       (() => {
         const root = document.documentElement;
         root.classList.add("js");
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const reduce = false;
 
         // Reveal on scroll
-        const items = document.querySelectorAll(".reveal");
+        // Stagger index for list items
+        document.querySelectorAll(".pairs, .certs, .points, tbody, .figures, .timeline").forEach((list) =>
+          [...list.children].forEach((c, i) => c.style.setProperty("--i", i))
+        );
+
+        // Typing effect for the role line
+        const type = document.querySelector(".type");
+        if (type && !reduce) {
+          const text = type.dataset.text;
+          const chars = [...text];
+          type.textContent = "";
+          let n = 0;
+          setTimeout(function step() {
+            type.textContent = chars.slice(0, ++n).join("");
+            if (n < chars.length) setTimeout(step, 28 + Math.random() * 40);
+            else type.parentElement.classList.add("typed");
+          }, 650);
+        }
+
+        // Count-up numbers
+        const lang = root.lang || "en";
+        const countUp = (el) => {
+          const raw = el.dataset.value;
+          const m = raw.match(/[\d.,]+/);
+          if (!m) return;
+          const tok = m[0];
+          const num = lang === "tr" ? parseFloat(tok.replace(/\./g, "").replace(",", ".")) : parseFloat(tok.replace(/,/g, ""));
+          const dec = (lang === "tr" ? tok.split(",")[1] : tok.split(".")[1])?.length || 0;
+          const fmt = new Intl.NumberFormat(lang === "tr" ? "tr-TR" : "en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+          const t0 = performance.now(), dur = 1600;
+          const frame = (now) => {
+            const p = Math.min(1, (now - t0) / dur);
+            const e = 1 - Math.pow(1 - p, 4);
+            el.textContent = raw.replace(tok, fmt.format(num * e));
+            if (p < 1) requestAnimationFrame(frame);
+            else el.textContent = raw;
+          };
+          requestAnimationFrame(frame);
+        };
+
+        // Mouse-follow glow on cards
+        if (!reduce && matchMedia("(hover: hover)").matches) {
+          document.querySelectorAll(".project, .msg-card, .channel, .stats div").forEach((card) => {
+            card.classList.add("glow");
+            card.addEventListener("pointermove", (ev) => {
+              const r = card.getBoundingClientRect();
+              card.style.setProperty("--mx", `${ev.clientX - r.left}px`);
+              card.style.setProperty("--my", `${ev.clientY - r.top}px`);
+            });
+          });
+        }
+
+        const items = document.querySelectorAll(".reveal, .watch");
         if (reduce || !("IntersectionObserver" in window)) {
           items.forEach((el) => el.classList.add("in"));
         } else {
@@ -412,6 +473,7 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
               entries.forEach((e) => {
                 if (e.isIntersecting) {
                   e.target.classList.add("in");
+                  e.target.querySelectorAll(".count").forEach(countUp);
                   io.unobserve(e.target);
                 }
               });
@@ -423,6 +485,8 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
 
         // Scroll progress bar and active menu link
         const bar = document.querySelector(".progress");
+        const toTop = document.querySelector(".to-top");
+        toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }));
         const links = [...document.querySelectorAll(".nav a")];
         const sections = links.map((a) => document.querySelector(a.getAttribute("href")));
         const ind = document.querySelector(".nav-ind");
@@ -459,7 +523,10 @@ const langLinks: { code: Lang; label: string; href: string }[] = [
         let ticking = false;
         const update = () => {
           const max = root.scrollHeight - innerHeight;
-          bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+          const prog = max > 0 ? scrollY / max : 0;
+          bar.style.transform = `scaleX(${prog})`;
+          toTop.style.setProperty("--p", (prog * 100).toFixed(1));
+          toTop.classList.toggle("show", scrollY > 600);
           let current = -1;
           sections.forEach((s, i) => {
             if (s && s.getBoundingClientRect().top < innerHeight * 0.35) current = i;
