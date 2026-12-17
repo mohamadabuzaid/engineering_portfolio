@@ -11,104 +11,105 @@ const t = content[lang];
 const name = lang === "ar" ? "محمد أبوزيد" : "Mohamed Abuzaid";
 const job = t.experience[0];
 const alt = { en: "Portrait of Mohamed Abuzaid", fr: "Portrait de Mohamed Abuzaid", tr: "Mohamed Abuzaid'in portresi", ar: "صورة محمد أبوزيد" }[lang];
+const skillIcons = [
+  "M4 17l5-5-5-5M11 19h9",
+  "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3.5 3.5 3.5 14.5 0 18M12 3c-3.5 3.5-3.5 14.5 0 18",
+  "M3 12h4l3-8 4 16 3-8h4",
+  "M14.5 5.5a4 4 0 0 0 4 5.5l-8.5 8.5a2.1 2.1 0 0 1-3-3L15.5 8a4 4 0 0 0-1-2.5z",
+];
 ---
 
 <Base lang={lang} path="" page="home">
-  <section class="wrap hero">
-    <div class="hero-text">
-      <p class="badge reveal"><span class="live" aria-hidden="true"></span>{t.contact.status}</p>
-      <h1 class="display" data-split>{name}</h1>
+  <section class="hero">
+    <div class="spotlight" aria-hidden="true"></div>
+    <div class="wrap hero-center">
+      <p class="eyebrow reveal"><span class="live" aria-hidden="true"></span>{t.contact.status}</p>
+      <h1 class="wordmark" data-split>{name}</h1>
       <p class="subhead reveal" style="--delay:200ms">{t.hero.role}</p>
       <p class="lead reveal" style="--delay:280ms">{t.hero.intro}</p>
       <div class="actions reveal" style="--delay:380ms">
-        <a class="pill" href={href(lang, "projects/")}>{t.sections.projects} <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn-soft" href={asset("cv/Mohamed_Abuzaid_CV.pdf")} download>{t.hero.cv}</a>
+        <a class="pill-cta" href={href(lang, "projects/")}>{t.sections.projects} <span class="arr" aria-hidden="true">→</span></a>
+        <a class="pill" href={asset("cv/Mohamed_Abuzaid_CV.pdf")} download>{t.hero.cv}</a>
       </div>
     </div>
 
-    <div class="hero-photo reveal" style="--delay:150ms">
-      <img src={asset("images/mohamed.jpeg")} alt={alt} width="955" height="778" />
-      <div class="float-card fc-top">
-        <span class="fc-icon" aria-hidden="true">
+    <div class="wrap fan reveal" style="--delay:450ms">
+      <div class="glass fan-side fan-left">
+        <span class="icon-tile" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M4 7h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM9 7V5h6v2" /></svg>
         </span>
-        <span>
-          <strong>{job.org}</strong>
-          <small>{job.role} · {job.period}</small>
-        </span>
+        <p class="card-label">{t.sections.experience}</p>
+        <p class="card-title">{job.org}</p>
+        <p class="card-text">{job.role}</p>
+        <p class="badge-row"><span class="tag">{job.period}</span></p>
       </div>
-      <div class="float-card fc-bottom">
-        <span class="fc-icon" aria-hidden="true">
+      <figure class="glass fan-center">
+        <img src={asset("images/mohamed.jpeg")} alt={alt} width="955" height="778" />
+      </figure>
+      <div class="glass fan-side fan-right">
+        <span class="icon-tile" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5zM6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" /></svg>
         </span>
-        <span>
-          <strong>{t.education.school}</strong>
-          <small>{t.education.degree}</small>
-        </span>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap block">
-    <div class="block-head">
-      <h2 class="h-lg reveal">{t.sections.projects}</h2>
-      <div class="block-side reveal">
-        <p class="body">{t.ui.workIntro}</p>
-        <a class="link" href={href(lang, "projects/")}>{t.ui.allProjects} <span class="arr" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-    <ProjectRows lang={lang} />
-  </section>
-
-  <section class="band">
-    <div class="wrap band-inner">
-      <div class="band-art">
-        <Field />
-      </div>
-      <div class="band-text reveal">
-        <p class="band-label">{t.sections.experience} · {job.period}</p>
-        <h2 class="h-display">{job.role}</h2>
-        <p>{job.text}</p>
-        <a class="btn-outline" href={href(lang, "experience/")}>{t.nav.experience} <span class="arr" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap block">
-    <div class="block-head">
-      <h2 class="h-lg reveal">{t.nav.about}</h2>
-      <div class="block-side reveal">
-        <a class="link" href={href(lang, "about/")}>{t.ui.moreAbout} <span class="arr" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-    <div class="facts stagger">
-      <div class="card reveal">
         <p class="card-label">{t.sections.education}</p>
         <p class="card-title">{t.education.school}</p>
         <p class="card-text">{t.education.degree}</p>
       </div>
-      <div class="card reveal">
-        <p class="card-label">{t.sections.skills}</p>
-        <p class="card-title">{t.skills[0].items}</p>
-        <p class="card-text">{t.skills[2].items}</p>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <div class="section-head">
+      <p class="eyebrow reveal">{t.sections.skills}</p>
+      <h2 class="h-lg reveal">{t.nav.about}</h2>
+    </div>
+    <ol class="tiles stagger">
+      {
+        t.skills.slice(0, 4).map((s, i) => (
+          <li class="reveal">
+            <span class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d={skillIcons[i]} /></svg>
+            </span>
+            <strong>{s.group}</strong>
+            <small>{s.items}</small>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="center reveal"><a class="link" href={href(lang, "about/")}>{t.ui.moreAbout} <span class="arr" aria-hidden="true">→</span></a></p>
+  </section>
+
+  <section class="wrap block">
+    <div class="section-head">
+      <p class="eyebrow reveal">{t.ui.allProjects}</p>
+      <h2 class="h-lg reveal">{t.sections.projects}</h2>
+      <p class="body reveal">{t.ui.workIntro}</p>
+    </div>
+    <ProjectRows lang={lang} />
+  </section>
+
+  <section class="wrap block">
+    <div class="glass band-inner">
+      <div class="band-art">
+        <Field />
       </div>
-      <div class="card reveal">
-        <p class="card-label">{t.sections.languages}</p>
-        <p class="card-title">{t.languages.map((l) => l.name).join(" · ")}</p>
-        <p class="card-text">{t.languages.map((l) => `${l.name} ${l.level}`).join(", ")}</p>
+      <div class="band-text reveal">
+        <p class="eyebrow start">{t.sections.experience} · {job.period}</p>
+        <h2 class="h-lg">{job.role}</h2>
+        <p>{job.text}</p>
+        <a class="pill" href={href(lang, "experience/")}>{t.nav.experience} <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
   <section class="wrap block">
     <div class="glow-band reveal">
-      <div>
-        <h2 class="h-lg">{t.ui.letsTalk}</h2>
-        <p class="body">{t.contact.text}</p>
-      </div>
-      <div class="glow-actions">
-        <a class="btn-white" href={href(lang, "contact/")}>{t.contact.formTitle} <span class="arr" aria-hidden="true">→</span></a>
-        <a class="link" href={`mailto:${LINKS.email}`} dir="ltr">{LINKS.email}</a>
+      <div class="spotlight" aria-hidden="true"></div>
+      <p class="eyebrow">{t.nav.contact}</p>
+      <h2 class="h-lg">{t.ui.letsTalk}</h2>
+      <p class="body">{t.contact.text}</p>
+      <div class="actions">
+        <a class="pill-cta" href={href(lang, "contact/")}>{t.contact.formTitle} <span class="arr" aria-hidden="true">→</span></a>
+        <a class="pill" href={`mailto:${LINKS.email}`} dir="ltr">{LINKS.email}</a>
       </div>
     </div>
   </section>

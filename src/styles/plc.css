@@ -13,13 +13,13 @@
 
 .plant .tank {
   fill: none;
-  stroke: #292827;
+  stroke: #d1e4fa;
   stroke-width: 2.5;
 }
 
 .plant .pipe {
   fill: none;
-  stroke: #d6d2c8;
+  stroke: #2f343e;
   stroke-width: 6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -27,7 +27,7 @@
 
 .plant .flow {
   fill: none;
-  stroke: #714cb6;
+  stroke: #8b6bff;
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-dasharray: 5 7;
@@ -43,8 +43,8 @@
 }
 
 .plant .valve path {
-  fill: #ffffff;
-  stroke: #292827;
+  fill: #05060f;
+  stroke: #d1e4fa;
   stroke-width: 1.4;
   stroke-linejoin: round;
 }
@@ -55,7 +55,7 @@
 
 .plant .lbl {
   font: 600 11px var(--mono);
-  fill: #292827;
+  fill: #d1e4fa;
   text-anchor: middle;
 }
 
@@ -64,7 +64,7 @@
 }
 
 .plant .sensors path {
-  stroke: #292827;
+  stroke: #d1e4fa;
   stroke-width: 2;
 }
 
@@ -85,19 +85,19 @@
 }
 
 .plant .shaft {
-  stroke: #292827;
+  stroke: #d1e4fa;
   stroke-width: 2.5;
 }
 
 .plant .motor {
-  fill: #ffffff;
-  stroke: #292827;
+  fill: #05060f;
+  stroke: #d1e4fa;
   stroke-width: 1.5;
   animation: plc-m1 16s linear infinite;
 }
 
 .plant .blades rect {
-  fill: #421d24;
+  fill: #b6d9fc;
   transform-box: fill-box;
   transform-origin: 50% 50%;
   animation: plc-blades 16s linear infinite;
@@ -105,32 +105,32 @@
 
 .plant .heater {
   fill: none;
-  stroke: #b9b4a8;
+  stroke: #3f4959;
   stroke-width: 2.5;
   stroke-linejoin: round;
   animation: plc-g 16s linear infinite;
 }
 
 .plant .tsens {
-  fill: #ffffff;
-  stroke: #292827;
+  fill: #05060f;
+  stroke: #d1e4fa;
   stroke-width: 1.5;
   animation: plc-t 16s linear infinite;
 }
 
 .plant .belt {
-  fill: #ffffff;
-  stroke: #b9b4a8;
+  fill: #05060f;
+  stroke: #3f4959;
   stroke-width: 1.5;
 }
 
 .plant .roller {
-  fill: #d6d2c8;
+  fill: #2f343e;
 }
 
 .plant .boxes rect {
   fill: none;
-  stroke: #421d24;
+  stroke: #b6d9fc;
   stroke-width: 1.8;
 }
 
@@ -184,7 +184,7 @@
   border-radius: 50%;
   font: 600 12px var(--mono);
   color: #fff;
-  background: #714cb6;
+  background: #8b6bff;
 }
 
 .plc-safety {
@@ -194,7 +194,7 @@
   margin: 0;
   font-size: 12.5px;
   line-height: 1.45;
-  color: #8a2a2a;
+  color: #fecaca;
 }
 
 .plc-safety .lamp {
@@ -219,22 +219,22 @@
 }
 
 @keyframes plc-s1 {
-  0.00%, 24.00% { opacity: 1; border-color: rgb(113 76 182 / 0.6); background: rgb(113 76 182 / 0.14); }
+  0.00%, 24.00% { opacity: 1; border-color: rgb(102 58 243 / 0.6); background: rgb(102 58 243 / 0.14); }
   24.01%, 100% { opacity: 0.55; border-color: var(--line); background: var(--surface); }
 }
 @keyframes plc-s2 {
   0%, 23.99% { opacity: 0.55; border-color: var(--line); background: var(--surface); }
-  24.00%, 40.00% { opacity: 1; border-color: rgb(113 76 182 / 0.6); background: rgb(113 76 182 / 0.14); }
+  24.00%, 40.00% { opacity: 1; border-color: rgb(102 58 243 / 0.6); background: rgb(102 58 243 / 0.14); }
   40.01%, 100% { opacity: 0.55; border-color: var(--line); background: var(--surface); }
 }
 @keyframes plc-s3 {
   0%, 39.99% { opacity: 0.55; border-color: var(--line); background: var(--surface); }
-  40.00%, 70.00% { opacity: 1; border-color: rgb(113 76 182 / 0.6); background: rgb(113 76 182 / 0.14); }
+  40.00%, 70.00% { opacity: 1; border-color: rgb(102 58 243 / 0.6); background: rgb(102 58 243 / 0.14); }
   70.01%, 100% { opacity: 0.55; border-color: var(--line); background: var(--surface); }
 }
 @keyframes plc-s4 {
   0%, 69.99% { opacity: 0.55; border-color: var(--line); background: var(--surface); }
-  70.00%, 99.00% { opacity: 1; border-color: rgb(113 76 182 / 0.6); background: rgb(113 76 182 / 0.14); }
+  70.00%, 99.00% { opacity: 1; border-color: rgb(102 58 243 / 0.6); background: rgb(102 58 243 / 0.14); }
   99.01%, 100% { opacity: 0.55; border-color: var(--line); background: var(--surface); }
 }
 @keyframes plc-fa {
@@ -253,33 +253,33 @@
   97.01%, 100% { opacity: 0; }
 }
 @keyframes plc-v1 {
-  0.00%, 18.00% { fill: #714cb6; }
-  18.01%, 100% { fill: #ffffff; }
+  0.00%, 18.00% { fill: #8b6bff; }
+  18.01%, 100% { fill: #05060f; }
 }
 @keyframes plc-v2 {
-  0%, 23.99% { fill: #ffffff; }
-  24.00%, 40.00% { fill: #714cb6; }
-  40.01%, 100% { fill: #ffffff; }
+  0%, 23.99% { fill: #05060f; }
+  24.00%, 40.00% { fill: #8b6bff; }
+  40.01%, 100% { fill: #05060f; }
 }
 @keyframes plc-v3 {
-  0%, 69.99% { fill: #ffffff; }
-  70.00%, 97.00% { fill: #714cb6; }
-  97.01%, 100% { fill: #ffffff; }
+  0%, 69.99% { fill: #05060f; }
+  70.00%, 97.00% { fill: #8b6bff; }
+  97.01%, 100% { fill: #05060f; }
 }
 @keyframes plc-m1 {
-  0%, 39.99% { fill: #ffffff; }
-  40.00%, 70.00% { fill: #714cb6; }
-  70.01%, 100% { fill: #ffffff; }
+  0%, 39.99% { fill: #05060f; }
+  40.00%, 70.00% { fill: #8b6bff; }
+  70.01%, 100% { fill: #05060f; }
 }
 @keyframes plc-t {
-  0%, 62.99% { fill: #ffffff; }
+  0%, 62.99% { fill: #05060f; }
   63.00%, 70.00% { fill: #fbbf24; }
-  70.01%, 100% { fill: #ffffff; }
+  70.01%, 100% { fill: #05060f; }
 }
 @keyframes plc-g {
-  0%, 45.99% { stroke: #b9b4a8; filter: none; }
+  0%, 45.99% { stroke: #3f4959; filter: none; }
   46%, 63% { stroke: #fb923c; filter: drop-shadow(0 0 4px #fb923c); }
-  63.01%, 100% { stroke: #b9b4a8; filter: none; }
+  63.01%, 100% { stroke: #3f4959; filter: none; }
 }
 @keyframes plc-level {
   0% { transform: scaleY(0); }

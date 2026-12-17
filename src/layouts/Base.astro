@@ -55,7 +55,7 @@ const person = {
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
     <meta name="author" content="Mohamed Abuzaid" />
-    <meta name="theme-color" content="#f2f0eb" />
+    <meta name="theme-color" content="#05060f" />
     <link rel="canonical" href={pageUrl} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l.code} href={abs(href(l.code, path))} />)}
     <link rel="alternate" hreflang="x-default" href={abs(href("en", path))} />
@@ -73,18 +73,19 @@ const person = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@300..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
+    <div class="backdrop" aria-hidden="true"></div>
     <div class="progress" aria-hidden="true"></div>
     <header class="topbar">
       <div class="wrap topbar-inner">
         <a class="logo" href={href(lang)} aria-label={t.ui.home}>
           <svg viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" rx="9" fill="#421d24" />
-            <path d="M9 22V10l7 8 7-8v12" fill="none" stroke="#d4c7ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="0.5" y="0.5" width="31" height="31" rx="15.5" fill="rgba(186,214,247,0.06)" stroke="rgba(186,215,247,0.24)" />
+            <path d="M10 21V11l6 7 6-7v10" fill="none" stroke="#d1e4fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <span>{name}</span>
         </a>
